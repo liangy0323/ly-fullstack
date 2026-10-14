@@ -8,5 +8,5 @@
     "isolatedModules": false,
     "verbatimModuleSyntax": false
   },
-  "include": ["src/**/*.ts", "generated/**/*.ts", "prisma/seed.ts", "prisma.config.ts"]
+  "include": ["src/**/*.ts", "generated/**/*.ts", "prisma/**/*.ts", "prisma.config.ts"]
 }

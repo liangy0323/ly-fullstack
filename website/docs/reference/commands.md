@@ -38,12 +38,13 @@ Web 客户端没有统一生成器。根据真实需求选择 Nuxt、Next.js、V
 
 ## 数据库
 
-| 命令                                      | 用途                       |
-| ----------------------------------------- | -------------------------- |
-| `pnpm --filter @repo/database generate`   | 生成 Prisma Client         |
-| `pnpm --filter @repo/database db:migrate` | 生产执行已有 migration     |
-| `pnpm --filter @repo/database db:seed`    | 初始化幂等 Seed            |
-| `pnpm --filter @repo/database build`      | 生成 Client 并构建数据库包 |
+| 命令                                      | 用途                                   |
+| ----------------------------------------- | -------------------------------------- |
+| `pnpm --filter @repo/database generate`   | 生成 Prisma Client                     |
+| `pnpm --filter @repo/database db:migrate` | 生产执行已有 migration                 |
+| `pnpm --filter @repo/database db:seed`    | 初始化幂等 Seed                        |
+| `pnpm --filter @repo/database test:seed`  | 在本机独立测试库验证完整 Seed 与幂等性 |
+| `pnpm --filter @repo/database build`      | 生成 Client 并构建数据库包             |
 
 开发生成新 migration 见[数据库与迁移](/server/database)，不要在生产运行 `prisma migrate dev`。
 

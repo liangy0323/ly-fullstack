@@ -232,8 +232,8 @@ const writeAdminApiDevelopmentEnv = (databaseUrl, jwtSecret) => {
 /**
  * 生成默认 C 端 API 的本地开发环境文件
  *
- * 默认 API 与管理 API 共享 PostgreSQL，但拥有独立进程、端口和环境文件。跨域来源使用一个未被
- * 仓库占用的本地前端端口作为示例，用户创建真实 C 端后应改成对应开发地址。
+ * 默认 API 与管理 API 共享 PostgreSQL，但拥有独立进程、端口和环境文件。当前跨域来源使用注册表中的
+ * Admin 开发地址以便本地联调，用户创建真实 C 端后应改成对应开发地址。
  *
  * @param databaseUrl 已对用户名和密码进行 URL 编码的 PostgreSQL 连接串
  */
@@ -241,7 +241,7 @@ const writeApiDevelopmentEnv = (databaseUrl) => {
   const apiDevelopmentEnv = [
     '# 默认 C 端 API 本地开发环境配置，由 pnpm setup 生成。',
     `DATABASE_URL="${databaseUrl}"`,
-    'CORS_ORIGINS="http://localhost:3002,http://127.0.0.1:3002"',
+    `CORS_ORIGINS="http://localhost:${adminApplication.localPort},http://127.0.0.1:${adminApplication.localPort}"`,
     '',
   ].join('\n');
 

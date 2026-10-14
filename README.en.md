@@ -161,7 +161,9 @@ Local URLs are maintained centrally in the root [`workspace.config.json`](worksp
 - Public dictionary example: `GET http://localhost:3001/api/public/dictionaries/:code`
 - Public configuration example: `GET http://localhost:3001/api/public/configs/:key`
 
-Open the admin console and sign in as `admin` with the password configured during Setup. When development is complete, run `pnpm dev:stop` to stop every development process started by this repository.
+Public dictionaries and public configuration must first be created in the admin console. Seed only initializes the administrator and RBAC data; replace `:code` / `:key` in the examples with an existing identifier.
+
+Open the admin console and sign in as `admin` with the password configured during Setup. On Windows, run `pnpm dev:stop` when development is complete to stop leftover processes started by this repository. Linux and macOS are currently unsupported by this cleanup command and return an explicit failure.
 
 ## Creating a new service
 
@@ -184,28 +186,28 @@ Business APIs can serve any client stack: mini apps, SSR sites built with Nuxt o
 
 ## Common commands
 
-| Command                   | Description                                                                         |
-| ------------------------- | ----------------------------------------------------------------------------------- |
-| `pnpm setup`              | Validate frontend ports; initialize the database, seed data, and server config      |
-| `pnpm new:server`         | Generate and register a new NestJS + Fastify service                                |
-| `pnpm dev`                | Interactively select server and frontend apps from the registry                     |
-| `pnpm dev all`            | Non-interactively start every app in the registry                                   |
-| `pnpm dev:admin`          | Start admin only                                                                    |
-| `pnpm dev:admin-api`      | Start admin-api only                                                                |
-| `pnpm dev:api`            | Start the default end-user API only                                                 |
-| `pnpm dev:stop`           | Stop development processes previously started by this repository                    |
-| `pnpm typecheck`          | Run type checking across the workspace                                              |
-| `pnpm check:architecture` | Check cross-package dependencies, directory boundaries, and service-layer direction |
-| `pnpm lint`               | ESLint check (`lint:fix` auto-fixes)                                                |
-| `pnpm format`             | Prettier formatting (`format:check` checks only)                                    |
-| `pnpm test`               | Service template smoke tests and workspace-wide Rstest unit tests                   |
-| `pnpm test:e2e`           | Start all three apps with an isolated database and run the Playwright regression    |
-| `pnpm test:e2e:ui`        | Run end-to-end tests in Playwright UI mode                                          |
-| `pnpm test:e2e:report`    | Open the latest Playwright HTML report                                              |
-| `pnpm build`              | Build all applications and packages                                                 |
-| `pnpm docs:dev`           | Start the Rspress documentation site                                                |
-| `pnpm docs:build`         | Build the site, per-page Markdown, and `llms.txt`                                   |
-| `pnpm check`              | Run the complete code quality gate and build the documentation site                 |
+| Command                   | Description                                                                               |
+| ------------------------- | ----------------------------------------------------------------------------------------- |
+| `pnpm setup`              | Sync the Admin development API URL; initialize the database, seed data, and server config |
+| `pnpm new:server`         | Generate and register a new NestJS + Fastify service                                      |
+| `pnpm dev`                | Interactively select server and frontend apps from the registry                           |
+| `pnpm dev all`            | Non-interactively start every app in the registry                                         |
+| `pnpm dev:admin`          | Start admin only                                                                          |
+| `pnpm dev:admin-api`      | Start admin-api only                                                                      |
+| `pnpm dev:api`            | Start the default end-user API only                                                       |
+| `pnpm dev:stop`           | Stop leftover development processes started by this repository (Windows only)             |
+| `pnpm typecheck`          | Run type checking across the workspace                                                    |
+| `pnpm check:architecture` | Check cross-package dependencies, directory boundaries, and service-layer direction       |
+| `pnpm lint`               | ESLint check (`lint:fix` auto-fixes)                                                      |
+| `pnpm format`             | Prettier formatting (`format:check` checks only)                                          |
+| `pnpm test`               | Service template smoke tests and workspace-wide Rstest unit tests                         |
+| `pnpm test:e2e`           | Start all three apps with an isolated database and run the Playwright regression          |
+| `pnpm test:e2e:ui`        | Run end-to-end tests in Playwright UI mode                                                |
+| `pnpm test:e2e:report`    | Open the latest Playwright HTML report                                                    |
+| `pnpm build`              | Build all applications and packages                                                       |
+| `pnpm docs:dev`           | Start the Rspress documentation site                                                      |
+| `pnpm docs:build`         | Build the site, per-page Markdown, and `llms.txt`                                         |
+| `pnpm check`              | Run the complete code quality gate and build the documentation site                       |
 
 ## Directory structure
 
@@ -245,7 +247,7 @@ Implemented:
 - Admin API: CORS allowlist, ValidationPipe, JWT guard, permission guard, health check, and system-management CRUD.
 - Default end-user API: a standalone NestJS application providing health checks and unauthenticated exact-key lookups for enabled dictionaries and non-sensitive public configuration.
 - Database: Prisma schema, migrations, seed data, and the default admin initialization flow.
-- Service extensibility: a configuration-driven development launcher and a NestJS service template validated by generating a real service.
+- Service extensibility: a configuration-driven development launcher and a NestJS service template. CI generates a real service in a temporary directory, checks placeholders, formatting, and dependencies, and reuses installed dependencies to validate types, tests, and builds. Interactive generation installs dependencies before validation.
 - Engineering baseline: workspace catalog, Turborepo, architecture boundary checks, ESLint, Prettier, Husky, commitlint, Rstest, and GitHub Actions CI.
 
 Not yet implemented: product-specific end-user business features, end-user authentication, or an end-user client. The default `apps/api` is only a starting point for business services and must not be presented as a finished end-user product. The deployment environment-variable contract is defined, but CI currently provides quality gates only. Continuous deployment is not an existing capability until it is connected to a real deployment target.

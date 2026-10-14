@@ -1,6 +1,8 @@
 import { randomBytes } from 'node:crypto';
 import { resolve } from 'node:path';
 
+import workspaceConfig from '../../../workspace.config.json' with { type: 'json' };
+
 /**
  * Playwright 独立测试环境
  */
@@ -18,7 +20,12 @@ export interface E2eEnvironment {
   authStatePath: string;
 }
 
-const DEVELOPMENT_PORTS = new Set([3000, 3001, 8081]);
+/**
+ * 从应用注册表派生开发端口，新增应用或调整端口后仍能阻止 E2E 误连开发服务。
+ */
+const DEVELOPMENT_PORTS = new Set(
+  Object.values(workspaceConfig.apps).flatMap((group) => Object.values(group).map((app) => app.localPort)),
+);
 const LOCAL_DATABASE_HOSTS = new Set(['127.0.0.1', 'localhost', '::1']);
 const TEST_DATABASE_NAME_PATTERN = /(?:^|[_-])(e2e|test|ci)(?:[_-]|$)/i;
 

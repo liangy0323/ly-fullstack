@@ -163,6 +163,8 @@ pnpm dev api admin-api admin  # 启动指定组合
 - 公共字典示例：`GET http://localhost:3001/api/public/dictionaries/:code`
 - 公共配置示例：`GET http://localhost:3001/api/public/configs/:key`
 
+公共字典与公共配置需要先在管理后台录入；Seed 只初始化管理员和 RBAC 数据，示例中的 `:code` / `:key` 需替换为已录入的标识。
+
 打开管理后台，使用账号 `admin` 加上 Setup 中设置的管理员密码登录。Windows 下结束开发后可执行 `pnpm dev:stop` 停止本仓库开发启动器遗留的进程；Linux 与 macOS 当前不支持该清理命令，会明确返回失败。
 
 ## 新建服务
@@ -284,7 +286,7 @@ ly-fullstack/
 - 管理 API：CORS 白名单、ValidationPipe、JWT Guard、权限 Guard、健康检查和系统管理 CRUD。
 - 默认 C 端 API：独立 NestJS 应用，提供健康检查，以及免登录、按键精确读取的启用字典和非敏感公共配置接口。
 - 数据库：Prisma Schema、migration、种子数据和默认管理员初始化流程。
-- 服务扩展：配置驱动的开发启动器与 NestJS 服务模板；CI 冒烟会真实生成文件并检查占位符与格式，交互式生成还会继续验证类型、测试和构建。
+- 服务扩展：配置驱动的开发启动器与 NestJS 服务模板；CI 冒烟会在临时目录真实生成文件，检查占位符、格式与依赖，并复用已安装依赖验证类型、测试和构建；交互式生成会先安装依赖再执行验证。
 - 工程基线：workspace catalog、Turborepo、架构边界检查、ESLint、Prettier、Husky、commitlint、Rstest 与 GitHub Actions CI。
 
 尚未实现：具体 C 端业务、终端用户认证和任何 C 端客户端。默认 `apps/api` 只是业务服务编码起点，不应被宣传成已经完成的终端产品。部署环境变量契约已经明确；当前 CI 只承担质量门禁，不能把尚未接入真实服务器的 CD 算作现有能力。

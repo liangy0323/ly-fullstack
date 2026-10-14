@@ -43,6 +43,8 @@ pnpm typecheck
 
 Turborepo 执行各 workspace 包类型检查，根脚本再检查 Playwright E2E TypeScript 与 Rspress 配置、MDX 类型。类型通过不代表运行时数据库、浏览器交互或视觉正确。
 
+NestJS 生产源码按 Node16/CommonJS 检查；Rstest 测试通过构建器执行，测试配置使用 ESNext/Bundler 解析其 ESM 入口，并确保测试文件没有被继承的 `exclude` 排除。
+
 ### Lint 与格式
 
 ```bash
@@ -58,7 +60,7 @@ ESLint 检查 Vue、TypeScript 和受限导入等规则；Prettier 只验证格�
 pnpm test
 ```
 
-先验证服务生成模板，再由 Turborepo 运行各包 Rstest。新增高风险业务规则时，应在 Service 或 composable 同目录补测试，而不是只依赖全仓已有用例。
+先在临时目录生成服务，检查文件集、占位符、格式和声明依赖，再复用已安装依赖执行生成服务的类型检查、Rstest 与构建；之后由 Turborepo 运行各包 Rstest。模板验证不会执行依赖安装。新增高风险业务规则时，应在 Service 或 composable 同目录补测试，而不是只依赖全仓已有用例。
 
 ### 生产构建
 
@@ -97,9 +99,10 @@ E2E 依赖已经完成 Setup 的 PostgreSQL、可用管理员账号和浏览器�
 1. 启动 PostgreSQL 17 服务；
 2. 非交互执行同一套 `pnpm setup`；
 3. 运行 `pnpm verify:setup`；
-4. 安装 Chromium；
-5. 执行 Playwright 冒烟测试；
-6. 上传测试报告。
+4. 执行 `pnpm --filter @repo/database test:seed`，检查完整菜单树、权限关联、重复执行一致性和额外菜单保留；
+5. 安装 Chromium；
+6. 执行 Playwright 冒烟测试；
+7. 上传测试报告。
 
 ## CI 分工
 

@@ -9,6 +9,7 @@
     "generate": "prisma generate",
     "db:migrate": "prisma migrate deploy",
     "db:seed": "prisma db seed",
+    "test:seed": "tsx prisma/verify-seed.ts",
     "build": "pnpm generate && tsc -p tsconfig.build.json",
     "typecheck": "pnpm generate && tsc --noEmit -p tsconfig.json",
     "clean": "rimraf dist generated/prisma"

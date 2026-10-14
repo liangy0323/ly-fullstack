@@ -37,10 +37,10 @@ pnpm setup
 4. 审查生成 SQL。
 5. 重新生成 Client 并运行受影响测试。
 
-本地环境文件由 Setup 生成后，可以通过根目录已安装的 `dotenv-cli` 将连接串注入 Prisma：
+本地环境文件由 Setup 生成后，可以使用 Node 原生的 `--env-file` 将连接串注入 Prisma。以下命令从仓库根目录执行，并通过 `--config` 指定 database 包中的 Prisma 配置：
 
 ```bash
-pnpm exec dotenv -e apps/admin-api/.env.development -- pnpm --filter @repo/database exec prisma migrate dev --name add_product
+node --env-file=apps/admin-api/.env.development packages/database/node_modules/prisma/build/index.js migrate dev --config packages/database/prisma.config.ts --name add_product
 pnpm --filter @repo/database generate
 ```
 
@@ -69,6 +69,8 @@ ADMIN_INITIAL_PASSWORD='<强密码>' pnpm --filter @repo/database db:seed
 在 PowerShell 中应先设置当前进程环境变量再执行。不要把密码写入脚本、文档示例的真实值或 Git 历史。
 
 Seed 是幂等的：已存在的 `admin` 不会被重置密码。修改现有密码应走后台业务流程。
+
+在已完成迁移的本机独立测试库中，可执行 `pnpm --filter @repo/database test:seed`。该命令需要显式注入 `DATABASE_URL`，首次创建管理员时还需要 `ADMIN_INITIAL_PASSWORD`；数据库名称必须包含独立的 `test`、`ci` 或 `e2e` 片段。验证会检查完整菜单树和超级管理员权限关联、重复执行前后数据一致性，以及额外菜单的保留行为，不读取开发环境文件作为兜底。
 
 ## 生产迁移
 

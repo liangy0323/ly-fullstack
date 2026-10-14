@@ -1,7 +1,10 @@
 {
   "extends": "./tsconfig.json",
   "compilerOptions": {
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
     "types": ["node", "@rstest/core/globals"]
   },
-  "include": ["src/**/*.test.ts", "src/**/*.ts", "env.d.ts"]
+  "include": ["src/**/*.test.ts", "src/**/*.ts", "env.d.ts"],
+  "exclude": ["dist", "node_modules"]
 }

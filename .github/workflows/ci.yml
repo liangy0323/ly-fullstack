@@ -105,7 +105,7 @@ jobs:
           set -a
           source apps/admin-api/.env.development
           set +a
-          pnpm --filter @repo/database db:seed
+          pnpm --filter @repo/database test:seed
           pnpm verify:setup
 
       - name: Install Chromium
