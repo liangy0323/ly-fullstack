@@ -1,0 +1,8 @@
+{
+  "sourceRoot": "src",
+  "compilerOptions": {
+    "builder": "rspack",
+    "tsConfigPath": "tsconfig.build.json",
+    "deleteOutDir": true
+  }
+}

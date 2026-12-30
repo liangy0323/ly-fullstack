@@ -1,0 +1,2 @@
+// 此入口会被注入每个 SCSS 编译单元，只转发不生成 CSS 的主题变量。
+@forward './modules/var.scss';

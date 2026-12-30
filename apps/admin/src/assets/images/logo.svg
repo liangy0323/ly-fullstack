@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none" role="img" aria-label="LY Fullstack">
+  <defs>
+    <linearGradient id="stem" x1="9" y1="4" x2="4" y2="26" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#68C8FF"/>
+      <stop offset=".48" stop-color="#4279FA"/>
+      <stop offset="1" stop-color="#2454E9"/>
+    </linearGradient>
+    <linearGradient id="cross" x1="13" y1="5" x2="21" y2="18" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#4279FA"/>
+      <stop offset="1" stop-color="#1635B6"/>
+    </linearGradient>
+    <linearGradient id="arm" x1="28" y1="4" x2="13" y2="28" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#60CFFF"/>
+      <stop offset=".55" stop-color="#4279FA"/>
+      <stop offset="1" stop-color="#2650DF"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#stem)" d="M1.5 11A6.5 6.5 0 0 1 8 4.5V21h7l-3.25 6.5H8A6.5 6.5 0 0 1 1.5 21Z"/>
+  <path fill="url(#cross)" d="M10 4.5h2.75a5.9 5.9 0 0 1 5.28 3.26L22 15.7 17.95 20.4Z"/>
+  <path fill="url(#arm)" d="M13.65 27.5l9.7-19.4a6.5 6.5 0 0 1 5.81-3.6h2.04l-9.7 19.4a6.5 6.5 0 0 1-5.81 3.6Z"/>
+</svg>

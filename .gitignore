@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.turbo/
+.rsbuild/
+coverage/
+*.tsbuildinfo
+*.log
+.env
+.env.*
+!.env.example
+.DS_Store

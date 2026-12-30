@@ -1,0 +1,42 @@
+# LY Fullstack v2
+
+基于 pnpm workspace 和 Turborepo 的全栈项目。当前包含一个 Vue 3 占位页和两个独立的 NestJS 12 + Fastify 服务，启动无需数据库或环境文件。
+
+[开发文档](./docs/README.md) · [工作区架构](./docs/architecture/workspace.md) · [设计指南](./docs/design/admin.md) · [参与开发](./CONTRIBUTING.md) · [AI 协作](./AGENTS.md)
+
+## 本地开发
+
+使用 Node.js 24 或以上版本，仓库通过 `packageManager` 固定 pnpm 12.31.0。在仓库根目录运行以下命令。
+
+```sh
+pnpm install --frozen-lockfile
+pnpm dev
+```
+
+| 应用             | 本地地址                         | 功能                                  |
+| ---------------- | -------------------------------- | ------------------------------------- |
+| `apps/admin`     | http://localhost:8081/           | Rsbuild + Vue 3，入口为 `src/App.vue` |
+| `apps/admin-api` | http://localhost:3000/api/health | 管理端健康检查                        |
+| `apps/api`       | http://localhost:3001/api/health | 默认服务健康检查                      |
+
+单独开发某个应用可使用 `pnpm --filter @repo/admin dev`、`pnpm --filter @repo/admin-api dev` 或 `pnpm --filter @repo/api dev`。
+
+本地端口和健康检查路径统一维护在 [workspace.config.json](./workspace.config.json)。两个服务的 `GET /api/health` 返回 `status`、`service` 和 ISO 时间戳 `timestamp`，只检查进程能否响应 HTTP 请求。
+
+## 管理后台
+
+`apps/admin/build/` 下的 Rsbuild 配置按 base、dev、prod 分层。运行 `pnpm --filter @repo/admin build:test` 可使用测试环境构建，常规构建使用生产环境。两者共用生产拆包配置。
+
+Vue API、Element Plus 组件及服务按需自动导入。插件生成的 `auto-imports.d.ts` 和 `components.d.ts` 随代码提交。主题编译变量放在 `src/assets/element-plus/modules/var.scss`，全局样式由 `src/assets/styles/index.scss` 加载一次。
+
+## 检查与构建
+
+- `pnpm check` 依次执行类型检查、ESLint、Oxfmt 格式检查、Rstest 和构建。
+- `pnpm build` 将产物生成到各应用的 `dist/`。前端使用 Rsbuild，服务端使用 Nest CLI 的 Rspack 构建器。单独检查类型可运行 `pnpm typecheck`。
+- 构建后可分别运行 `pnpm --filter @repo/admin-api start` 和 `pnpm --filter @repo/api start`，每个服务均可通过环境变量 `PORT` 指定监听端口。
+
+## 工作区包
+
+- `packages/shared` 通过 `@repo/shared/types` 提供共享类型，目前只有健康检查响应类型。
+- `packages/database` 预留给服务端 PostgreSQL 和 Prisma，暂未接入。
+- `packages/charts` 预留给图表初始化和公共类型，暂未引入图表依赖。

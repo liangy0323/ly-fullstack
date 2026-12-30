@@ -1,0 +1,16 @@
+{
+  "name": "@repo/shared",
+  "version": "2.0.0-dev.0",
+  "private": true,
+  "exports": {
+    "./types": {
+      "types": "./src/types/index.ts"
+    }
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "typescript": "catalog:"
+  }
+}

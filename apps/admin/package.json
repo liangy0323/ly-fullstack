@@ -1,0 +1,28 @@
+{
+  "name": "@repo/admin",
+  "version": "2.0.0-dev.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "rsbuild dev --env-mode development --config build/rsbuild.dev.config.ts",
+    "build": "pnpm build:prod",
+    "build:test": "rsbuild build --env-mode test --config build/rsbuild.prod.config.ts",
+    "build:prod": "rsbuild build --env-mode production --config build/rsbuild.prod.config.ts",
+    "preview": "rsbuild preview --config build/rsbuild.prod.config.ts",
+    "typecheck": "vue-tsc --noEmit"
+  },
+  "dependencies": {
+    "element-plus": "catalog:",
+    "vue": "catalog:"
+  },
+  "devDependencies": {
+    "@rsbuild/core": "catalog:",
+    "@rsbuild/plugin-sass": "catalog:",
+    "@rsbuild/plugin-vue": "catalog:",
+    "@types/node": "catalog:",
+    "typescript": "catalog:",
+    "unplugin-auto-import": "catalog:",
+    "unplugin-vue-components": "catalog:",
+    "vue-tsc": "catalog:"
+  }
+}
