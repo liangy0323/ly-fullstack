@@ -8,7 +8,10 @@ import { getBaseConfig } from './rsbuild.base.config';
 export default defineConfig(() =>
   mergeRsbuildConfig(getBaseConfig(), {
     output: {
-      filename: { js: '[name]-[contenthash:8].js', css: '[name]-[contenthash:8].css' },
+      filename: {
+        js: '[name]-[contenthash:8].js',
+        css: '[name]-[contenthash:8].css',
+      },
       polyfill: 'off',
     },
     performance: {
