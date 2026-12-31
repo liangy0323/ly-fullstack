@@ -1,6 +1,6 @@
 # LY Fullstack v2
 
-基于 pnpm workspace 和 Turborepo 的全栈项目。当前包含一个 Vue 3 占位页和两个独立的 NestJS 12 + Fastify 服务，启动无需数据库或环境文件。
+基于 pnpm workspace 和 Turborepo 的全栈项目。当前包含一个 Vue 3 管理端和两个独立的 NestJS 12 + Fastify 服务，启动无需数据库或环境文件。
 
 [开发文档](./docs/README.md) · [工作区架构](./docs/architecture/workspace.md) · [设计指南](./docs/design/admin.md) · [参与开发](./CONTRIBUTING.md) · [AI 协作](./AGENTS.md)
 
@@ -25,9 +25,11 @@ pnpm dev
 
 ## 管理后台
 
+[路由入口](./apps/admin/src/router/index.ts)将独立登录页 `/login` 与[控制台布局](./apps/admin/src/layouts/AdminLayout.vue)分开。根路径进入 `/dashboard`，侧栏和菜单搜索（Ctrl/Cmd + K）使用同一份[页面清单](./apps/admin/src/router/modules/workspace.ts)。登录和业务页用于预览，尚未接入认证、授权或业务接口。
+
 `apps/admin/build/` 下的 Rsbuild 配置按 base、dev、prod 分层。运行 `pnpm --filter @repo/admin build:test` 可使用测试环境构建，常规构建使用生产环境。两者共用生产拆包配置。
 
-Vue API、Element Plus 组件及服务按需自动导入。插件生成的 `auto-imports.d.ts` 和 `components.d.ts` 随代码提交。主题编译变量放在 `src/assets/element-plus/modules/var.scss`，全局样式由 `src/assets/styles/index.scss` 加载一次。
+Vue API、Antdv Next 组件和图标按需自动导入。插件生成的 `auto-imports.d.ts` 和 `components.d.ts` 随代码提交。[App.vue](./apps/admin/src/App.vue) 统一设置简体中文和[品牌主题](./apps/admin/src/constants/modules/theme.ts)，全局样式由 `src/assets/styles/index.scss` 加载一次。
 
 ## 检查与构建
 

@@ -1,22 +1,27 @@
-# 命名
+# 文件与标识符命名
 
-名字要让读者看出对象、动作和作用范围。一个概念在页面、接口和共享类型中使用同一词根。
+从文件名就能看出组件或函数的职责。一个概念从页面到接口、服务、测试沿用同一词根。
 
-| 对象                      | 约定                                               | 示例                                                |
-| ------------------------- | -------------------------------------------------- | --------------------------------------------------- |
-| 普通文件、目录            | kebab-case                                         | `user-form`、`use-user-list.ts`                     |
-| NestJS 文件               | 领域名加职责后缀                                   | `health.controller.ts`、`health.controller.test.ts` |
-| Vue 组件                  | 文件为 kebab-case，导入为 PascalCase，模板用短横线 | `user-avatar.vue`、`UserAvatar`、`<user-avatar />`  |
-| 类型、接口、类            | PascalCase，接口无 I 前缀                          | `HealthStatus`、`UserQuery`                         |
-| 函数、变量                | camelCase，函数从动词起笔                          | `getHealth`、`selectedIds`                          |
-| 布尔值                    | 表达可以回答是或否的问题                           | `isLoading`、`hasNextPage`、`canEdit`               |
-| 事件处理、组合函数、Store | `handle`、`use`、`use…Store`                       | `handleSave`、`useUserList`、`useSessionStore`      |
-| 模块级固定值              | UPPER_SNAKE_CASE                                   | `PAGE_SIZE_OPTIONS`、`API_GET_USER_LIST`            |
-| 样式                      | BEM 类名和语义化 CSS 变量                          | `.user-form__footer`、`--color-text-secondary`      |
+## 文件与目录
 
-## 边界与例外
+| 对象                       | 项目约定                                           | 示例                                                            |
+| -------------------------- | -------------------------------------------------- | --------------------------------------------------------------- |
+| 目录、普通 TypeScript 文件 | kebab-case                                         | `user-management/`、`format-date.ts`                            |
+| Vue 页面                   | PascalCase，按职责以 `Page` 结尾                   | `LoginPage.vue`、`UserListPage.vue`                             |
+| Vue 布局及其部件           | 布局用 `Layout` 后缀，应用级部件用 `App` 前缀      | `AdminLayout.vue`、`AppSidebar.vue`                             |
+| 基础组件、业务组件         | 通用基础组件用 `Base` 前缀，业务组件用领域名加职责 | `BaseEmpty.vue`、`UserRoleDrawer.vue`                           |
+| 组件独立样式               | 沿用组件文件名和大小写，放在组件旁                 | `AppHeader.vue`、`AppHeader.scss`                               |
+| Vue 组合函数               | camelCase，文件名与主导出函数同名                  | `useUserList.ts` → `useUserList`                                |
+| Store、API、服务、路由     | 按领域或职责命名，多个单词用短横线                 | `stores/auth.ts`、`api/system/user.ts`、`services/admin-api.ts` |
+| NestJS 模块与 DTO          | kebab-case 加职责后缀                              | `user.service.ts`、`create-user.dto.ts`                         |
+| 测试                       | 保留被测文件主名和大小写，统一追加 `.test.ts`      | `health.controller.test.ts`、`useUserList.test.ts`              |
 
-- 保留框架约定的 `App.vue`、`index.vue`、`*.config.ts` 和工具生成文件名。
-- 时间、时长、容量在含义不明确时标注单位，如 `timeoutMs`、`sizeBytes`。避免混用秒和毫秒。
-- 查询、提交、删除并发时分别命名为 `isQuerying`、`isSubmitting`、`deletingId`。单一 `loading` 容易被另一项操作提前清掉。
-- 外部协议使用固定字段名时，在适配边界做一次映射。保留约定的缩写，如 `userId`、`apiUrl`。
+所有手写 Vue 单文件组件都要具名，**禁止使用 `index.vue`，包括路由入口**。保留根组件 `App.vue`、TypeScript 模块入口 `index.ts`、工具配置及生成文件的约定。组件文件、导入名和[模板标签](../frontend/vue.md)使用相同拼写。仅变更大小写时通过临时文件名分两次重命名，核对 Git 记录与导入路径。
+
+## 代码中的名字
+
+- 类型、接口和类用 PascalCase。接口省略 `I` 前缀，如 `UserQuery`。函数和变量用 camelCase。函数以动词开头，如 `getUserList`。
+- 操作处理函数用 `handleSave`，组合函数用 `useUserList`，Store 用 `useAuthStore`。模块级固定值使用 `UPPER_SNAKE_CASE`。
+- 布尔值表达判断，如 `hasNextPage`、`canEdit`。并发查询、提交和删除分别用 `isQuerying`、`isSubmitting`、`deletingId`，避免状态互相覆盖。
+- 单位有歧义时写进名字，如 `timeoutMs`、`sizeBytes`。外部协议字段在适配边界映射，保留 `userId`、`apiUrl` 等惯用缩写。
+- SCSS 使用 BEM 类名和语义变量，如 `.user-form__footer`、`--shell-muted`。

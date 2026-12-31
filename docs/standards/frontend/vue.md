@@ -1,21 +1,21 @@
-# Vue 组件
+# Vue 3.5 单文件组件
 
-管理后台使用 Vue 3 Composition API。一个文件只定义一个组件。按 `<template>`、`<script setup lang="ts">`、`<style scoped lang="scss">` 排列，省略空区块。现有根组件见 [App.vue](../../../apps/admin/src/App.vue)。
+一个文件定义一个组件，使用 Composition API 和 `<script setup lang="ts">`。**先写模板，再写脚本，最后写样式**，省略空区块。打开文件先看页面结构，再追踪状态和行为。
 
-## 组件边界
+## 模板与命名
 
-- 组件负责渲染、事件和就近的交互状态。业务逻辑超过 20 行时，响应式流程抽到 `use-*.ts`，纯计算抽到普通函数。
-- 导入按框架与第三方、应用服务与组合函数、业务组件、类型分组。只在实际需要时写分组注释。组件在脚本中用 PascalCase，模板里用 kebab-case。
-- 使用 `Props`、`Emits` 命名输入输出类型。通过 `props.xxx` 读取输入，默认值用 `withDefaults`。双向绑定使用 `defineModel`，复杂对象的变更通过事件通知父组件。
-- 事件参数使用命名元组，操作函数以 `handle` 开头。只用 `defineExpose` 暴露父组件确实需要的最少方法。
+- 页面、布局和子组件全部使用[具名文件](../common/naming.md)。文件名可以表达组件名时，直接使用 Vue 的名称推断。只有需要额外组件选项时才写 `defineOptions`。
+- **SFC 模板中的组件统一用 PascalCase**，包括 `<AButton />`、`<SearchOutlined />`、`<RouterView />`、`<Transition />`、`<BaseEmpty />` 和 `<UserFormModal />`。自动导入与显式导入遵守相同规则。
+- 原生元素以及 Vue 特殊元素 `<template>`、`<slot>`、`<component :is="…">` 保持小写。多词属性和事件监听用 kebab-case，如 `:selected-ids`、`@submit-success`。保留组件库定义的插槽名和指令参数。
+- 只有基础组件参与本地自动扫描。业务组件显式导入。脚本导入按框架与第三方、应用服务与组合函数、业务组件、类型分组。
 
-## 示例
+## 输入和事件
 
-此示例只演示输入、事件和派生状态。父组件拥有选中项，子组件只发出清空请求。
+Vue 3.5 优先使用响应式 Props 解构和原生默认值。父组件持有选中记录，下面的 `UserSelectionBar.vue` 只负责发出清空请求。
 
 ```vue
 <template>
-  <el-button :disabled="!hasSelection" @click="handleClear">清空选择</el-button>
+  <AButton :disabled="disabled || !hasSelection" @click="handleClear">清空选择</AButton>
 </template>
 
 <script setup lang="ts">
@@ -24,22 +24,28 @@ interface Props {
    * 由父组件维护的已选记录标识。
    */
   selectedIds: readonly string[];
+  /**
+   * 批量操作期间可锁定选择，默认允许清空。
+   */
+  disabled?: boolean;
 }
 
 interface Emits {
   clear: [];
 }
 
-const props = defineProps<Props>();
+const { selectedIds, disabled = false } = defineProps<Props>();
 const emit = defineEmits<Emits>();
-const hasSelection = computed(() => props.selectedIds.length > 0);
+const hasSelection = computed(() => selectedIds.length > 0);
 const handleClear = () => emit('clear');
 </script>
 ```
 
+- 需要持续追踪解构属性时，向 `watch` 或组合函数传 getter，如 `watch(() => pageSize, handlePageSizeChange)`。只需要当次值时直接传值。详见 [Vue Props](https://vuejs.org/guide/components/props.html#reactive-props-destructure)。
+- 使用 `Props` 和 `Emits` 描述输入输出，事件参数用命名元组。双向绑定用 `defineModel`。通过事件通知父组件替换复杂对象，避免直接修改传入记录。只暴露父组件确实需要的方法。
+
 ## 状态与副作用
 
-- 简单状态用 `ref`，派生值用 `computed`。大列表采用 `shallowRef` 时通过替换引用触发更新。列表使用稳定业务键。
-- 在模板里保持表达式简短。需要反复计算的筛选、排序或格式化放入派生数据。
-- 侦听器只观察必要字段，异步副作用处理过期结果。DOM 引用使用匹配的元素类型，第三方实例使用官方实例类型。
-- 创建副作用的组合函数负责注销。把请求取消、计时器清理和长连接关闭放在对应的失效或卸载时机。详细场景见[错误处理](../common/error-handling.md)。
+- 组件负责渲染、事件和就近的状态。业务逻辑超过 20 行时，将响应式流程提取到 `useXxx.ts`，纯计算提取到普通函数。
+- 简单状态用 `ref`，模板中重复的计算、筛选和排序用 `computed`。大列表使用 `shallowRef` 时替换引用，列表使用稳定业务键。
+- DOM 引用匹配实际元素，第三方实例用官方类型。侦听器只观察必要字段。创建副作用的组件或组合函数负责取消过期请求、清理计时器和关闭连接。详见[错误处理](../common/error-handling.md)。

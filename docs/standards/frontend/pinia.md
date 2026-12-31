@@ -1,6 +1,6 @@
 # Pinia 状态管理接入约定
 
-**状态**　当前占位页没有跨页面状态，也未安装 Pinia。新增状态时先判断其所有者和存活时间。
+**状态**　当前未安装 Pinia。侧栏折叠由布局本地维护，选中页面由路由决定。新增状态时先判断其所有者和存活时间。
 
 | 场景                       | 放置位置                   | 生命周期               |
 | -------------------------- | -------------------------- | ---------------------- |
@@ -11,10 +11,10 @@
 
 ## 组织与调用
 
-- 使用组合式 Store，`stores/index.ts` 负责实例和插件装配，`stores/modules/` 维护具体领域。命名为 `use<Domain>Store`。
+- 使用组合式 Store，`stores/index.ts` 负责实例和插件装配。领域文件直接放在 `stores/` 下，如 `stores/auth.ts` 导出 `useAuthStore`。
 - 在组件顶层创建 Store，通过 `storeToRefs` 解构响应式字段，动作直接通过 Store 调用。应用外使用时明确实例和初始化顺序。
 - 原始状态只存一份，派生值用 `computed`。跨领域流程由调用方编排，避免两个 Store 在初始化时互相读取。
-- 接入后再按[实际构建配置](../../../apps/admin/build/rsbuild.base.config.ts)决定导入方式。当前自动导入列表只配置了 Vue 和 Element Plus 解析器。
+- 接入后再按[实际构建配置](../../../apps/admin/build/rsbuild.base.config.ts)决定导入方式。当前脚本只自动导入 Vue API，模板按需解析 Antdv Next 组件和图标。
 
 ## 持久化与隔离
 

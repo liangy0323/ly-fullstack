@@ -1,0 +1,150 @@
+.app-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: none;
+  height: 66px;
+  padding: 0 26px;
+
+  button,
+  a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    height: 36px;
+    padding: 0 14px;
+    color: inherit;
+    font: inherit;
+    text-decoration: none;
+    white-space: nowrap;
+    background: transparent;
+    border: 0;
+    border-radius: 8px;
+    cursor: pointer;
+    transition:
+      background var(--shell-motion),
+      color var(--shell-motion);
+
+    &:hover {
+      color: var(--shell-accent);
+      background: var(--shell-hover);
+    }
+  }
+
+  .app-header__brand {
+    justify-content: flex-start;
+    gap: 9px;
+    width: calc(var(--shell-sidebar) - 16px);
+    padding: 0;
+    color: #15223a;
+    font:
+      700 21px 'Segoe UI',
+      sans-serif;
+    letter-spacing: -0.65px;
+
+    &:hover {
+      background: transparent;
+    }
+  }
+
+  &__nav {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    .app-header__console {
+      padding: 0 16px;
+      color: var(--shell-accent);
+      font-weight: 600;
+      background: var(--shell-active);
+    }
+  }
+
+  &__external {
+    font-size: 12px;
+    transform: rotate(45deg);
+  }
+
+  &__search {
+    width: clamp(180px, 18vw, 240px);
+    height: 35px;
+    margin: 0 8px 0 auto;
+    color: var(--shell-muted);
+
+    kbd {
+      padding: 1px 6px;
+      font:
+        12px 'Segoe UI',
+        sans-serif;
+      color: var(--shell-muted);
+      border: 1px solid var(--shell-line);
+      border-radius: 4px;
+    }
+  }
+
+  .app-header__icon {
+    flex: 0 0 36px;
+    padding: 0;
+    font-size: 18px;
+  }
+
+  .app-header__account {
+    gap: 10px;
+    padding: 0 4px;
+    font-weight: 500;
+
+    &::before {
+      content: '';
+      height: 18px;
+      margin-right: 10px;
+      border-left: 1px solid var(--shell-line);
+    }
+  }
+
+  &__avatar {
+    display: grid;
+    place-items: center;
+    width: 33px;
+    height: 33px;
+    color: #315fbd;
+    font-size: 17px;
+    background: #d9e7ff;
+    border-radius: 50%;
+  }
+
+  @media (max-width: 1050px) {
+    &__nav {
+      gap: 0;
+    }
+
+    .app-header__brand {
+      width: auto;
+    }
+  }
+
+  @media (max-width: 920px) {
+    &__nav a:not(.app-header__console),
+    &__account > span:last-child {
+      display: none;
+    }
+  }
+
+  @media (max-width: 660px) {
+    gap: 4px;
+    padding: 0 12px;
+
+    &__brand span,
+    &__nav,
+    &__search kbd,
+    .app-header__account::before {
+      display: none;
+    }
+
+    &__search {
+      width: min(42vw, 200px);
+      min-width: 0;
+      margin-right: 0;
+    }
+  }
+}

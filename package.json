@@ -30,6 +30,7 @@
     "@eslint/js": "catalog:",
     "eslint": "catalog:",
     "eslint-plugin-vue": "catalog:",
+    "globals": "catalog:",
     "husky": "catalog:",
     "lint-staged": "catalog:",
     "oxfmt": "catalog:",

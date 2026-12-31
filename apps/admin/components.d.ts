@@ -11,7 +11,22 @@ export {}
 /* prettier-ignore */
 declare module 'vue' {
   export interface GlobalComponents {
-    ElConfigProvider: typeof import('element-plus/es')['ElConfigProvider']
-    ElText: typeof import('element-plus/es')['ElText']
+    AApp: typeof import('antdv-next')['App']
+    AConfigProvider: typeof import('antdv-next')['ConfigProvider']
+    APopover: typeof import('antdv-next')['Popover']
+    AResult: typeof import('antdv-next')['Result']
+    ArrowRightOutlined: typeof import('@antdv-next/icons')['ArrowRightOutlined']
+    ArrowUpOutlined: typeof import('@antdv-next/icons')['ArrowUpOutlined']
+    ASelect: typeof import('antdv-next')['Select']
+    BellOutlined: typeof import('@antdv-next/icons')['BellOutlined']
+    CodeSandboxOutlined: typeof import('@antdv-next/icons')['CodeSandboxOutlined']
+    DownOutlined: typeof import('@antdv-next/icons')['DownOutlined']
+    GithubOutlined: typeof import('@antdv-next/icons')['GithubOutlined']
+    MenuFoldOutlined: typeof import('@antdv-next/icons')['MenuFoldOutlined']
+    MenuUnfoldOutlined: typeof import('@antdv-next/icons')['MenuUnfoldOutlined']
+    RouterLink: typeof import('vue-router')['RouterLink']
+    RouterView: typeof import('vue-router')['RouterView']
+    SearchOutlined: typeof import('@antdv-next/icons')['SearchOutlined']
+    UserOutlined: typeof import('@antdv-next/icons')['UserOutlined']
   }
 }

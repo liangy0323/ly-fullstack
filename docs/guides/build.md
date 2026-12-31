@@ -21,7 +21,9 @@ pnpm --filter @repo/admin build
 pnpm --filter @repo/admin preview
 ```
 
-打开终端显示的预览地址，检查标题、浏览器图标、中文环境和占位内容。检查开发者工具的网络面板，确认 HTML 引用的脚本、样式和图标都能加载。
+打开终端显示的预览地址，检查标题、浏览器图标、中文环境和侧栏导航。检查开发者工具的网络面板，确认 HTML 引用的脚本、样式和图标都能加载。
+
+正式版使用 HTML5 History。生产服务器应让前端页面请求回退到 `index.html`，保留静态资源与 API 自身的响应。发布前直接刷新 `/system/users` 和 `/login` 并访问一个不存在的路径，确认页面、独立登录和布局内 404 正常。GitHub Pages 演示的路由模式另按[演示方案](../architecture/demo.md)验证。
 
 `pnpm --filter @repo/admin build:test` 选择 test 环境并复用生产拆包规则，写入同一产物目录。需要正式产物时重新运行生产构建。静态站点只使用后台的 `dist/` 内容。
 

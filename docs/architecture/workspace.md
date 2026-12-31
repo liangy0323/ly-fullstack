@@ -5,7 +5,7 @@
 ## 当前依赖
 
 ```text
-apps/admin       → Vue、Element Plus，当前只渲染占位页
+apps/admin       → Vue、Antdv Next、Vue Router，中台外壳和页面占位
 apps/admin-api   → @repo/shared/types → HealthStatus
 apps/api         → @repo/shared/types → HealthStatus
 ```

@@ -19,13 +19,13 @@ export default defineConfig(() =>
           cacheGroups: {
             framework: {
               name: 'lib/framework',
-              test: /[\\/]node_modules[\\/](vue|@vue)[\\/]/,
+              test: /[\\/]node_modules[\\/](vue|@vue|vue-router)[\\/]/,
               priority: 40,
               enforce: true,
             },
-            elementPlus: {
-              name: 'lib/element-plus',
-              test: /[\\/]node_modules[\\/](element-plus|@element-plus)[\\/]/,
+            antdvNext: {
+              name: 'lib/antdv-next',
+              test: /[\\/]node_modules[\\/](antdv-next|@antdv-next|@v-c)[\\/]/,
               priority: 30,
               enforce: true,
             },

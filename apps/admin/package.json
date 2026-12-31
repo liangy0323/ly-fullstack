@@ -12,10 +12,13 @@
     "typecheck": "vue-tsc --noEmit"
   },
   "dependencies": {
-    "element-plus": "catalog:",
-    "vue": "catalog:"
+    "@antdv-next/icons": "catalog:",
+    "antdv-next": "catalog:",
+    "vue": "catalog:",
+    "vue-router": "catalog:"
   },
   "devDependencies": {
+    "@antdv-next/auto-import-resolver": "catalog:",
     "@rsbuild/core": "catalog:",
     "@rsbuild/plugin-sass": "catalog:",
     "@rsbuild/plugin-vue": "catalog:",

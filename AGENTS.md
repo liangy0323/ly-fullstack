@@ -1,6 +1,6 @@
 # LY Fullstack 协作约定
 
-从[项目入口](./README.md)确认可运行能力，从[文档索引](./docs/README.md)选择任务所需的规范。当前管理后台为 Vue 占位页，两套 NestJS 服务各自提供健康检查。文档中标记为接入约定或设计方案的内容不能当作已有实现。
+从[项目入口](./README.md)确认可运行能力，从[文档索引](./docs/README.md)选择任务所需的规范。管理后台已有中台布局和 Vue Router，登录及业务页仍为占位，两套 NestJS 服务各自提供健康检查。文档中标记为接入约定或设计方案的内容不能当作已有实现。
 
 ## 工作方式
 
@@ -14,8 +14,9 @@
 - 依赖从应用指向包。禁止跨应用导入源码，管理 API 与默认 API 的认证、守卫、会话和业务模块各自独立。
 - NestJS 仅通过 `import type` 从 `@repo/shared/types` 引入共享类型。数据库包限服务端使用，不依赖 NestJS。禁止把 Prisma 类型直接传到前端。图表包不承载业务组件。
 - 本地端口和健康路径由 [workspace.config.json](./workspace.config.json) 维护。服务允许 `PORT` 覆盖。不要在源码另设本地默认值。
-- Vue 使用 Composition API，一文件一个组件。业务逻辑超过 20 行抽到组合函数或辅助函数。优先推断类型，禁止新增 `any`，后端 DTO 确有框架要求的场景除外。
-- 后台统一使用 Rsbuild、Element Plus 和 SCSS。外部 UI 仅供参考，禁止带入其构建体系和业务组件。
+- Vue 使用 Composition API，一文件一个具名组件，禁用 `index.vue`。组件文件和模板组件标签统一 PascalCase，页面用 `Page` 后缀。按模板、脚本、样式排序。业务逻辑超过 20 行抽到组合函数或辅助函数。
+- 优先推断类型，禁止新增显式 `any`，DTO 也遵守此规则。业务请求校验统一用 NestJS 12 的 `StandardSchemaValidationPipe` 和 Zod，Schema 留在对应服务内。
+- 后台统一使用 Rsbuild、Antdv Next 和 SCSS。外部 UI 仅供参考，禁止带入其构建体系和业务组件。
 - 各后端使用独立请求实例和拦截器。演示能力集中在可删除的 `apps/admin/demo/`，正式代码不依赖演示目录。
 
 ## 按任务阅读

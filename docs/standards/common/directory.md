@@ -1,39 +1,47 @@
 # 目录归属
 
-先判断谁消费这段代码，再确定它的目录。以下路径相对仓库根目录。标有“按需”的目录在首次产生对应代码时创建。
+从使用范围决定文件放在哪里。页面专用的组件和组合函数留在页面旁，出现真实复用需求后再提升到应用级。首次有代码时再建目录。
 
-| 内容                           | 放置位置                                                                             | 约束                                               |
-| ------------------------------ | ------------------------------------------------------------------------------------ | -------------------------------------------------- |
-| 管理后台编译、开发服务器、拆包 | [apps/admin/build](../../../apps/admin/build)                                        | 应用入口保持轻量                                   |
-| 管理后台页面和局部逻辑         | `apps/admin/src/views/<domain>/<page>/`（按需）                                      | 页面私有组件、组合函数跟随页面                     |
-| 多页复用的基础组件             | `apps/admin/src/components/base/`（按需）                                            | 这里才参与本地组件自动扫描                         |
-| 跨页面业务组件                 | `apps/admin/src/components/<domain>/`（按需）                                        | 显式导入，避免变成全局组件                         |
-| 静态资源                       | [src/assets](../../../apps/admin/src/assets) 和 [public](../../../apps/admin/public) | 源码引用资源放 assets，固定公开路径的图标放 public |
-| 接口契约                       | [packages/shared/src/types](../../../packages/shared/src/types)                      | 只放多端共同消费的安全类型                         |
-| 服务端业务                     | 各服务的 `src/modules/<domain>/`（按需）                                             | DTO 跟随模块，跨模块能力限定在本服务               |
-| 测试                           | 被测模块同目录的 `*.test.ts`                                                         | 保持在对应应用的测试发现范围内                     |
+## 管理端
 
-## 模块入口
-
-公开模块使用 `index.ts` 聚合命名导出。模块内部直接引用实现文件，避免经自身入口绕回形成循环依赖。内容增长后再拆 `modules/`。单个简单文件无需加一层空目录。
-
-- 简单 Vue 组件直接使用 `user-avatar.vue`。需要独立样式和组合函数时改为 `user-avatar/index.vue`，配套文件同目录。
-- 按文件引入 `composables/use-*.ts`。服务实例也从具体文件导入，便于识别请求发往哪个后端。
-- 跨包只使用公开导出，禁止通过相对路径进入兄弟应用或包的内部。包的依赖方向见[工作区边界](../../architecture/workspace.md)。
-
-## 示例
-
-下面是将来用户列表变复杂后的组织示意。只用到列表时先写页面和查询逻辑。
+以下是 `apps/admin/src/` 的目标组织示例。用户管理、请求层和 Store 展示将来的写法，当前可运行能力见[文档首页](../../README.md)。
 
 ```text
-views/system/user/
-├── index.vue
-├── components/
-│   └── user-form/
-│       ├── index.vue
-│       └── user-form.scss
-└── composables/
-    └── use-user-list.ts
+src/
+├── App.vue
+├── constants/
+│   ├── index.ts
+│   └── modules/theme.ts
+├── layouts/
+│   ├── AdminLayout.vue
+│   └── components/
+│       ├── AppHeader.vue
+│       ├── AppHeader.scss
+│       └── AppSidebar.vue
+├── views/
+│   ├── auth/LoginPage.vue
+│   ├── error/NotFoundPage.vue
+│   └── system/user/
+│       ├── UserListPage.vue
+│       ├── components/
+│       │   ├── UserFormModal.vue
+│       │   └── UserRoleDrawer.vue
+│       └── composables/useUserList.ts
+├── api/system/user.ts
+├── services/admin-api.ts
+├── stores/auth.ts
+└── router/modules/workspace.ts
 ```
 
-如果角色选择器只在此表单使用，留在表单附近。第二个页面也要使用且数据协议一致时，再移入业务组件。
+- 新增管理页时先建一个具名 `*Page.vue`。路由负责地址与懒加载，目录表达业务归属，二者无需逐段相同。
+- 组件直接放在所属目录。单独抽出样式时文件并排放置。只有需要组织多个协作文件时才新建子目录，组件仍保留名称。
+- 仅 `components/base/` 参与本地组件自动扫描。跨页面业务组件放在 `components/<domain>/`，显式导入。跨页面组合函数放在 `composables/`。
+- 管理端全局常量按职责放在 [constants/modules/](../../../apps/admin/src/constants/modules)，由 [constants/index.ts](../../../apps/admin/src/constants/index.ts) 统一命名导出。使用方从 `@/constants` 导入，如 `import { ADMIN_THEME } from '@/constants'`。页面私有常量留在页面旁。
+- [构建配置](../../../apps/admin/build)与应用源码分开。[assets](../../../apps/admin/src/assets) 放源码引用的资源，[public](../../../apps/admin/public) 放需要固定公开路径的资源。演示专属代码遵守[静态演示边界](../../architecture/demo.md)。
+
+## 服务端与跨包代码
+
+- 每个服务在 `src/modules/<domain>/` 组织模块、控制器、服务和 `dto/`。校验 Schema 与推导类型放在对应 DTO 文件。服务内复用的管道、守卫和过滤器归入各自的 `src/common/`。
+- [共享类型](../../../packages/shared/src/types)只描述跨端传输的安全字段。服务端按[工作区边界](../../architecture/workspace.md)从公开类型入口导入。
+- 公开模块用 `index.ts` 聚合命名导出。模块内部直接引用实现文件，避免循环依赖。组合函数和服务实例从具体文件引入。
+- 测试与被测模块同目录，遵守[命名约定](./naming.md)。配置测试任务时确认实际发现范围，当前自动化覆盖见[构建指南](../../guides/build.md)。

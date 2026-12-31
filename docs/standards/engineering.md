@@ -9,20 +9,27 @@
 
 ## 管理后台
 
-| 配置                                                  | 职责                                             |
-| ----------------------------------------------------- | ------------------------------------------------ |
-| [base](../../apps/admin/build/rsbuild.base.config.ts) | 入口、HTML 模板、别名、Vue、Sass 和按需导入      |
-| [dev](../../apps/admin/build/rsbuild.dev.config.ts)   | 注册表端口、端口冲突即失败、热更新               |
-| [prod](../../apps/admin/build/rsbuild.prod.config.ts) | 测试和生产共用内容哈希、Vue 与 Element Plus 拆包 |
+| 配置                                                  | 职责                                                                |
+| ----------------------------------------------------- | ------------------------------------------------------------------- |
+| [base](../../apps/admin/build/rsbuild.base.config.ts) | 入口、HTML 模板、别名、Vue、Sass 和按需导入                         |
+| [dev](../../apps/admin/build/rsbuild.dev.config.ts)   | 注册表端口、端口冲突即失败、热更新                                  |
+| [prod](../../apps/admin/build/rsbuild.prod.config.ts) | 测试和生产共用内容哈希、Vue 与 Vue Router 同组、Antdv Next 单独拆包 |
 
 `@/*` 指向当前应用 `src/*`。改动别名时同步 [Admin tsconfig](../../apps/admin/tsconfig.json) 和 Rsbuild。`auto-imports.d.ts`、`components.d.ts` 随代码提交，缺少声明时检查解析器和自动扫描目录，重新构建生成。禁止手改声明绕过问题。
 
 ## 检查与编辑器
 
+- 管理端源码使用浏览器全局变量。ESLint 从 `apps/admin/auto-imports.d.ts` 读取自动导入的只读变量。具名组件优先从文件名推断名称。
 - TypeScript 6 独立检查类型。前端使用 `vue-tsc --noEmit`，服务和共享包使用 `tsc --noEmit`。打包成功不能代替类型检查。
 - [ESLint](../../eslint.config.mjs) 负责代码检查，[Oxfmt](../../.oxfmtrc.json) 负责格式。缩进、引号、换行等以工具配置为准。`pnpm format` 会写入整个项目，局部修改优先用 `pnpm exec oxfmt --write <文件>`。
 - [.vscode](../../.vscode/settings.json) 随仓库维护。工作区启用 Oxfmt 保存格式化并关闭 Oxlint。推荐扩展见 [extensions.json](../../.vscode/extensions.json)。编辑器插件不能代替仓库命令。
 - 每次交付前在根目录运行 `pnpm check`。遇到失败保留退出码，说明失败阶段。分项命令和产物检查见[构建指南](../guides/build.md)。
+
+## 规范与检查分工
+
+- **已启用**　ESLint 使用 TypeScript recommended 和 Vue essential 等规则，Oxfmt 负责排版。实际覆盖范围以仓库配置为准。
+- **待补充的自动检查**　校验 SFC 区块顺序、模板组件 PascalCase、属性与事件命名、纯类型导入。模板检查需覆盖自动导入的组件、图标和路由组件。类型导入检查需覆盖 Nest 依赖注入场景，避免误删运行时引用。
+- **代码评审**　检查目录归属、组件拆分、接口和校验边界、跨服务隔离、资源释放与竞态。构建通过后仍要按功能进行浏览器或 HTTP 验证。
 
 ## Git 提交检查
 
