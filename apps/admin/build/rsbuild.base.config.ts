@@ -29,6 +29,7 @@ export const getBaseConfig = (): RsbuildConfig => ({
     },
     extensions: ['.vue', '.ts', '.js', '.mjs'],
   },
+
   output: {
     distPath: {
       js: 'js',
@@ -39,7 +40,9 @@ export const getBaseConfig = (): RsbuildConfig => ({
       image: 'images',
     },
   },
+
   plugins: [pluginVue(), pluginSass()],
+
   tools: {
     rspack: {
       plugins: [
