@@ -1,5 +1,17 @@
 {
   "name": "@repo/charts",
   "version": "2.0.0-dev.0",
-  "private": true
+  "private": true,
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "echarts": "catalog:"
+  },
+  "devDependencies": {
+    "typescript": "catalog:"
+  }
 }

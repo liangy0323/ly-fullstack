@@ -4,12 +4,16 @@
       <img :src="logo" width="32" height="32" alt="" draggable="false" />
       <span>LY Fullstack</span>
     </RouterLink>
-    <nav class="app-header__nav" aria-label="产品导航">
-      <RouterLink :to="HOME.path" class="app-header__console">控制台</RouterLink>
-      <a href="https://liangy0323.github.io/ly-fullstack/" target="_blank" rel="noopener">
-        开发文档 <ArrowUpOutlined class="app-header__external" />
-      </a>
-      <a href="https://github.com/liangy0323/ly-fullstack/releases" target="_blank" rel="noopener">更新日志</a>
+    <nav class="app-header__nav" aria-label="业务板块">
+      <RouterLink
+        v-for="{ root, path } in WORKSPACES"
+        :key="root.name"
+        :to="path"
+        :class="{ 'app-header__active': route.meta.workspace === root.name }"
+        :aria-current="route.meta.workspace === root.name ? 'location' : undefined"
+      >
+        {{ root.title }}
+      </RouterLink>
     </nav>
     <ASelect
       ref="search"
@@ -24,6 +28,19 @@
       <template #prefix><SearchOutlined /></template>
       <template #suffix><kbd>Ctrl K</kbd></template>
     </ASelect>
+    <APopover trigger="click" placement="bottomRight">
+      <template #content>
+        <div class="app-header__help">
+          <a href="https://liangy0323.github.io/ly-fullstack/" target="_blank" rel="noopener"
+            >开发文档 <ArrowUpOutlined
+          /></a>
+          <a href="https://github.com/liangy0323/ly-fullstack/releases" target="_blank" rel="noopener"
+            >更新日志 <ArrowUpOutlined
+          /></a>
+        </div>
+      </template>
+      <button type="button" aria-label="帮助" title="帮助" class="app-header__icon"><QuestionCircleOutlined /></button>
+    </APopover>
     <a
       class="app-header__icon"
       href="https://github.com/liangy0323/ly-fullstack"
@@ -44,13 +61,16 @@
 </template>
 
 <script setup lang="ts">
-import { useRouter } from 'vue-router';
+import { useRoute, useRouter } from 'vue-router';
 
 import logo from '@/assets/images/logo.svg';
-import { HOME, PREFERENCES, WORKSPACE_ROUTES } from '@/router/modules/workspace';
+import { HOME, PREFERENCES } from '@/constants';
+import { WORKSPACE_ROUTES } from '@/router/modules/workspace';
+import { WORKSPACES } from '@/utils/menu';
 
 import type { SelectRef } from 'antdv-next';
 
+const route = useRoute();
 const router = useRouter();
 const searchOptions = WORKSPACE_ROUTES.map(({ path, meta }) => ({ value: path, label: meta.title }));
 const search = useTemplateRef<SelectRef>('search');

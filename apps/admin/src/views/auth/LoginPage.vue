@@ -9,7 +9,7 @@
 
 <script setup lang="ts">
 import logo from '@/assets/images/logo.svg';
-import { HOME } from '@/router/modules/workspace';
+import { HOME } from '@/constants';
 </script>
 
 <style scoped lang="scss">

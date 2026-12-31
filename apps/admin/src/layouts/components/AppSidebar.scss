@@ -10,7 +10,7 @@
   &__scroll {
     flex: 1;
     min-height: 0;
-    padding-bottom: 12px;
+    padding: 8px 0 12px;
     overflow: hidden auto;
     overscroll-behavior: contain;
     scrollbar-width: thin;
@@ -36,9 +36,10 @@
     align-items: center;
     gap: 12px;
     width: 100%;
-    height: 42px;
+    height: 40px;
     margin-block: 2px;
-    padding: 0 14px;
+    padding: 0 14px 0 calc(14px + var(--indent, 0) * 16px);
+    font-size: 14px;
     color: inherit;
     text-decoration: none;
     white-space: nowrap;
@@ -48,6 +49,11 @@
       background var(--shell-motion),
       padding var(--shell-motion),
       color var(--shell-motion);
+
+    > span:nth-child(2) {
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
 
     > :first-child {
       flex: 0 0 17px;
@@ -71,11 +77,31 @@
   }
 
   &__section {
-    margin: 22px 14px 6px;
-    color: #8491ab;
+    margin: 22px 14px 8px calc(14px + var(--indent, 0) * 16px);
+    color: var(--shell-muted);
     font-size: 12px;
     font-weight: 400;
     white-space: nowrap;
+
+    &:first-child {
+      margin-top: 10px;
+    }
+  }
+
+  .sidebar-item-enter-active,
+  .sidebar-item-leave-active {
+    overflow: hidden;
+    transition:
+      height var(--shell-motion),
+      opacity var(--shell-motion),
+      margin var(--shell-motion);
+  }
+
+  .sidebar-item-enter-from,
+  .sidebar-item-leave-to {
+    height: 0;
+    margin-block: 0;
+    opacity: 0;
   }
 
   button.app-sidebar__toggle {
@@ -92,24 +118,6 @@
     color: var(--shell-muted);
     font-size: 10px;
     transition: transform var(--shell-motion);
-  }
-
-  &__children {
-    display: grid;
-    grid-template-rows: 1fr;
-    transition: grid-template-rows var(--shell-motion);
-
-    &[inert] {
-      grid-template-rows: 0fr;
-    }
-
-    > div {
-      overflow: hidden;
-    }
-
-    .app-sidebar__row {
-      padding-left: 39px;
-    }
   }
 
   &__footer {
@@ -148,7 +156,6 @@
   &--collapsed {
     width: var(--shell-rail);
 
-    .app-sidebar__section,
     .app-sidebar__row > span:last-child {
       display: none;
     }
@@ -156,12 +163,6 @@
     .app-sidebar__row {
       justify-content: center;
       padding: 0;
-    }
-
-    .app-sidebar__group {
-      padding-top: 8px;
-      margin-top: 8px;
-      border-top: 1px solid var(--shell-line);
     }
 
     .app-sidebar__footer {

@@ -35,7 +35,7 @@
   .app-header__brand {
     justify-content: flex-start;
     gap: 9px;
-    width: calc(var(--shell-sidebar) - 16px);
+    flex: 0 0 calc(var(--shell-sidebar) - 36px);
     padding: 0;
     color: #15223a;
     font:
@@ -51,19 +51,41 @@
   &__nav {
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 6px;
+    min-width: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
 
-    .app-header__console {
+    a {
+      flex: none;
+      font-size: 15px;
       padding: 0 16px;
+    }
+
+    .app-header__active {
       color: var(--shell-accent);
       font-weight: 600;
       background: var(--shell-active);
     }
   }
 
-  &__external {
-    font-size: 12px;
-    transform: rotate(45deg);
+  &__help {
+    display: grid;
+    gap: 10px;
+
+    a {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      color: inherit;
+    }
+    a:hover {
+      color: var(--ant-color-primary-text);
+    }
+    a > span {
+      transform: rotate(45deg);
+      font-size: 12px;
+    }
   }
 
   &__search {
@@ -114,37 +136,53 @@
   }
 
   @media (max-width: 1050px) {
-    &__nav {
-      gap: 0;
-    }
+    gap: 4px;
+    padding: 0 14px;
 
     .app-header__brand {
-      width: auto;
+      flex-basis: auto;
+      margin-right: 8px;
     }
-  }
-
-  @media (max-width: 920px) {
-    &__nav a:not(.app-header__console),
-    &__account > span:last-child {
+    &__nav a {
+      padding: 0 10px;
+      font-size: 14px;
+    }
+    &__account > span:last-child,
+    &__search kbd {
       display: none;
     }
   }
 
-  @media (max-width: 660px) {
-    gap: 4px;
-    padding: 0 12px;
-
+  @media (max-width: 860px) {
     &__brand span,
-    &__nav,
-    &__search kbd,
     .app-header__account::before {
       display: none;
     }
-
     &__search {
-      width: min(42vw, 200px);
+      width: min(30vw, 190px);
       min-width: 0;
+    }
+  }
+
+  @media (max-width: 720px) {
+    height: auto;
+    padding: 8px 12px;
+    flex-wrap: wrap;
+    row-gap: 6px;
+
+    &__nav {
+      order: 1;
+      flex-basis: 100%;
+    }
+    &__nav a {
+      height: 32px;
+    }
+    &__search {
+      flex: 1;
       margin-right: 0;
+    }
+    .app-header__icon {
+      flex-basis: 30px;
     }
   }
 }

@@ -13,6 +13,7 @@
   },
   "dependencies": {
     "@antdv-next/icons": "catalog:",
+    "@repo/charts": "workspace:*",
     "antdv-next": "catalog:",
     "vue": "catalog:",
     "vue-router": "catalog:"

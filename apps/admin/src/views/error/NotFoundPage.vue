@@ -7,5 +7,5 @@
 </template>
 
 <script setup lang="ts">
-import { HOME } from '@/router/modules/workspace';
+import { HOME } from '@/constants';
 </script>

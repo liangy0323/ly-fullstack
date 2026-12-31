@@ -1,3 +1,3 @@
 # @repo/charts
 
-预留给图表注册、初始化和公共类型。具体页面的 Vue 组件、业务数据和交互留在应用内。当前未引入图表库。
+按需注册 ECharts 6 折线图、饼图、坐标系、提示框、标记点和 Canvas 渲染器。通过包入口导出 `initChart`、`graphic` 和 `ChartOption`。主题、数据转换、容器尺寸监听和实例销毁由使用方负责，参考[工作台](../../apps/admin/src/views/dashboard/WorkbenchPage.vue)。

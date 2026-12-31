@@ -1,8 +1,10 @@
 # 管理后台页面
 
-[根组件](../../../apps/admin/src/App.vue)提供全局主题与一级路由出口。[登录](../../../apps/admin/src/router/modules/auth.ts)和[中台布局](../../../apps/admin/src/layouts/AdminLayout.vue)为同级路由，业务页和 404 在布局内切换。当前业务页共用占位组件，登录页尚未接入认证。
+[根组件](../../../apps/admin/src/App.vue)提供全局主题与一级路由出口。[登录](../../../apps/admin/src/router/modules/auth.ts)和[中台布局](../../../apps/admin/src/layouts/AdminLayout.vue)为同级路由，业务页和 404 在布局内切换。[工作台](../../../apps/admin/src/views/dashboard/WorkbenchPage.vue)展示快捷入口和示例图表，菜单管理可预览导航，其余业务页共用占位组件，登录页尚未接入认证。
 
-新增菜单页时在[工作区路由](../../../apps/admin/src/router/modules/workspace.ts)维护路径、名称、标题与图标。路由懒加载具名页面，如 `views/system/user/UserListPage.vue`。侧栏与搜索由同一清单派生，高亮取自路由。登录和 404 不出现在菜单中。静态导航不承担权限校验。
+[菜单样例](../../../apps/admin/src/constants/modules/menu.ts)维护节点、标题、图标与路径。[工作区路由](../../../apps/admin/src/router/modules/workspace.ts)按页面名称绑定具名组件，菜单层级不改变 URL。顶栏、侧栏与搜索共用一份菜单数据，当前板块由路由决定。登录、404 和操作权限不进入导航。静态导航不承担权限校验。
+
+目录支持递归嵌套。根目录显示在顶栏，进入时打开第一个页面。侧栏目录使用 `AUTO` 时，二级显示为分组标题，更深层级显示为折叠菜单。可指定 `GROUP` 或 `SUBMENU` 覆盖默认行为。[菜单管理预览](../../../apps/admin/src/views/system/menu/MenuPage.vue)中的调整只保留到刷新或恢复默认。
 
 ## 从页面到接口
 

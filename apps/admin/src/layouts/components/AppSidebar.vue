@@ -1,56 +1,48 @@
 <template>
   <aside class="app-sidebar" :class="{ 'app-sidebar--collapsed': collapsed }" aria-label="侧栏">
-    <nav id="sidebar-menu" class="app-sidebar__scroll" aria-label="控制台导航">
-      <RouterLink
-        v-for="item in SHORTCUTS"
-        :key="item.name"
-        class="app-sidebar__row"
-        :to="item.path"
-        :aria-label="item.meta.title"
-        :title="item.meta.title"
-      >
-        <component :is="item.meta.icon" />
-        <span>{{ item.meta.title }}</span>
-      </RouterLink>
-
-      <div v-for="group in GROUPS" :key="group.label" class="app-sidebar__group">
-        <h2 v-if="group.section" class="app-sidebar__section">{{ group.section }}</h2>
+    <TransitionGroup
+      tag="nav"
+      name="sidebar-item"
+      id="sidebar-menu"
+      :key="workspace.root.name"
+      class="app-sidebar__scroll"
+      :aria-label="workspace.root.title + '导航'"
+    >
+      <template v-for="{ item, group, indent } in rows" :key="item.name">
+        <RouterLink
+          v-if="item.type === 'MENU'"
+          class="app-sidebar__row"
+          :style="{ '--indent': indent }"
+          :to="item.path"
+          :title="item.title"
+          :aria-label="item.title"
+        >
+          <component :is="item.icon" />
+          <span>{{ item.title }}</span>
+        </RouterLink>
+        <h2 v-else-if="group" class="app-sidebar__section" :style="{ '--indent': indent }">{{ item.title }}</h2>
         <button
-          v-if="!collapsed"
+          v-else-if="item.type === 'DIRECTORY'"
           type="button"
           class="app-sidebar__row app-sidebar__toggle"
-          :aria-expanded="!closed.has(group.label)"
-          @click="handleToggle(group.label)"
+          :style="{ '--indent': indent }"
+          :aria-expanded="!closed.has(item.name)"
+          @click="handleToggle(item.name)"
         >
-          <component :is="group.icon" />
-          <span>{{ group.label }}</span>
+          <component :is="item.icon" />
+          <span>{{ item.title }}</span>
           <DownOutlined class="app-sidebar__arrow" />
         </button>
-        <div class="app-sidebar__children" :inert="!collapsed && closed.has(group.label)">
-          <div>
-            <RouterLink
-              v-for="item in group.items"
-              :key="item.name"
-              class="app-sidebar__row"
-              :to="item.path"
-              :aria-label="item.meta.title"
-              :title="item.meta.title"
-            >
-              <component :is="item.meta.icon" />
-              <span>{{ item.meta.title }}</span>
-            </RouterLink>
-          </div>
-        </div>
-      </div>
-    </nav>
+      </template>
+    </TransitionGroup>
     <RouterLink
       class="app-sidebar__row"
       :to="PREFERENCES.path"
-      :aria-label="PREFERENCES.meta.title"
-      :title="PREFERENCES.meta.title"
+      :aria-label="PREFERENCES.title"
+      :title="PREFERENCES.title"
     >
-      <component :is="PREFERENCES.meta.icon" />
-      <span>{{ PREFERENCES.meta.title }}</span>
+      <component :is="PREFERENCES.icon" />
+      <span>{{ PREFERENCES.title }}</span>
     </RouterLink>
     <footer class="app-sidebar__footer">
       <span v-if="!collapsed"><CodeSandboxOutlined /> v{{ version }}</span>
@@ -70,29 +62,12 @@
 </template>
 
 <script setup lang="ts">
-import { useRoute } from 'vue-router';
-
-import { GROUPS, PREFERENCES, SHORTCUTS } from '@/router/modules/workspace';
+import { useSidebar } from '@/layouts/composables/useSidebar';
+import { PREFERENCES } from '@/constants';
 import { version } from '../../../package.json';
 
 const collapsed = defineModel<boolean>('collapsed', { required: true });
-const route = useRoute();
-const closed = reactive(new Set<string>());
-
-const handleToggle = (label: string) => {
-  if (closed.has(label)) closed.delete(label);
-  else closed.add(label);
-};
-
-// 从搜索或历史记录进入已折叠的分组时，让当前页面重新可见。
-watch(
-  () => route.name,
-  (name) => {
-    const active = GROUPS.find((group) => group.items.some((item) => item.name === name));
-    if (active) closed.delete(active.label);
-    if (window.matchMedia('(max-width: 600px)').matches) collapsed.value = true;
-  },
-);
+const { workspace, rows, closed, handleToggle } = useSidebar(collapsed);
 </script>
 
 <style scoped lang="scss" src="./AppSidebar.scss"></style>

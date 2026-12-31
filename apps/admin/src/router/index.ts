@@ -1,8 +1,10 @@
 import { createRouter, createWebHistory } from 'vue-router';
 
+import { HOME } from '@/constants';
+
 import { LOGIN_ROUTE } from './modules/auth';
 import { NOT_FOUND_ROUTE } from './modules/not-found';
-import { HOME, WORKSPACE_ROUTES } from './modules/workspace';
+import { WORKSPACE_ROUTES } from './modules/workspace';
 
 import type { RouteRecordRaw } from 'vue-router';
 

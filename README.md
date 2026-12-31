@@ -25,7 +25,7 @@ pnpm dev
 
 ## 管理后台
 
-[路由入口](./apps/admin/src/router/index.ts)将独立登录页 `/login` 与[控制台布局](./apps/admin/src/layouts/AdminLayout.vue)分开。根路径进入 `/dashboard`，侧栏和菜单搜索（Ctrl/Cmd + K）使用同一份[页面清单](./apps/admin/src/router/modules/workspace.ts)。登录和业务页用于预览，尚未接入认证、授权或业务接口。
+[路由入口](./apps/admin/src/router/index.ts)将独立登录页 `/login` 与[控制台布局](./apps/admin/src/layouts/AdminLayout.vue)分开。根路径进入 `/dashboard`，顶栏、侧栏和菜单搜索（Ctrl/Cmd + K）共用一份[菜单样例](./apps/admin/src/constants/modules/menu.ts)。在「系统管理 → 菜单管理」可切换目录展示方式并预览侧栏，刷新后恢复默认。尚未接入认证、授权或业务接口。
 
 `apps/admin/build/` 下的 Rsbuild 配置按 base、dev、prod 分层。运行 `pnpm --filter @repo/admin build:test` 可使用测试环境构建，常规构建使用生产环境。两者共用生产拆包配置。
 
@@ -41,4 +41,4 @@ Vue API、Antdv Next 组件和图标按需自动导入。插件生成的 `auto-i
 
 - `packages/shared` 通过 `@repo/shared/types` 提供共享类型，目前只有健康检查响应类型。
 - `packages/database` 预留给服务端 PostgreSQL 和 Prisma，暂未接入。
-- `packages/charts` 预留给图表初始化和公共类型，暂未引入图表依赖。
+- [`packages/charts`](./packages/charts/README.md) 按需注册 ECharts 6。[工作台](./apps/admin/src/views/dashboard/WorkbenchPage.vue)使用本地样例预览访问趋势和终端分布。

@@ -1,0 +1,57 @@
+.entry-art {
+  width: 46%;
+  height: 86%;
+  position: absolute;
+  right: 3%;
+  top: 7%;
+  pointer-events: none;
+  color: var(--primary);
+  --highlight: #a4d5ff;
+  --porcelain: color-mix(in srgb, currentColor 6%, white);
+  --edge: color-mix(in srgb, currentColor 19%, white);
+  --rim: color-mix(in srgb, currentColor 45%, white);
+  --shadow: color-mix(in srgb, currentColor 57%, #131d3b);
+  @media (prefers-reduced-motion: no-preference) {
+    &__float {
+      animation: float 6.5s ease-in-out infinite;
+    }
+    &__badge {
+      animation: float 5.5s -2.8s ease-in-out infinite;
+    }
+    &__tile {
+      animation: float 5.2s ease-in-out infinite;
+    }
+    &__trace {
+      animation: trace 8s linear infinite;
+    }
+    &__pulse {
+      animation: trace 4.8s ease-in-out infinite;
+    }
+    &__pointer {
+      animation: point 5.2s ease-in-out infinite;
+    }
+  }
+}
+@keyframes float {
+  50% {
+    transform: translateY(-5px);
+  }
+}
+@keyframes trace {
+  to {
+    stroke-dashoffset: -100;
+  }
+}
+@keyframes point {
+  0%,
+  100% {
+    transform: translate(4px, 5px);
+  }
+  45%,
+  60% {
+    transform: translate(-3px, -4px);
+  }
+  52% {
+    transform: translate(-3px, -1px);
+  }
+}
