@@ -4,7 +4,13 @@
 
 [菜单样例](../../../apps/admin/src/constants/modules/menu.ts)维护节点、标题、图标与路径。[工作区路由](../../../apps/admin/src/router/modules/workspace.ts)按页面名称绑定具名组件，菜单层级不改变 URL。顶栏、侧栏与搜索共用一份菜单数据，当前板块由路由决定。登录、404 和操作权限不进入导航。静态导航不承担权限校验。
 
+[顶栏](../../../apps/admin/src/layouts/components/AppHeader.vue)使用浏览器原生 popover 显示帮助、通知和账户菜单。个人资料和通知使用本地样例。已读状态在布局内切页时保留，刷新或退出预览后重置。退出预览返回登录页。
+
 目录支持递归嵌套。根目录显示在顶栏，进入时打开第一个页面。侧栏目录使用 `AUTO` 时，二级显示为分组标题，更深层级显示为折叠菜单。可指定 `GROUP` 或 `SUBMENU` 覆盖默认行为。[菜单管理预览](../../../apps/admin/src/views/system/menu/MenuPage.vue)中的调整只保留到刷新或恢复默认。
+
+## 滚动区域
+
+[工作台](../../../apps/admin/src/views/dashboard/WorkbenchPage.vue)使用自动注册的 [BaseScrollbar](../../../apps/admin/src/components/base/BaseScrollbar.vue)。父容器提供可用高度，通过 `label` 标注滚动区域。内容溢出时由组件绘制滑块，滚轮、键盘和触屏仍使用原生滚动。已管理自身滚动的虚拟列表或表格无需再包一层。
 
 ## 从页面到接口
 

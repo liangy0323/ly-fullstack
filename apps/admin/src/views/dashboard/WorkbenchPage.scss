@@ -91,6 +91,18 @@
     margin-top: 5px;
     font-size: 22px;
   }
+  &__change {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin-top: 4px;
+    font-size: 12px;
+    font-weight: 500;
+    color: #078c59;
+    &--down {
+      color: #cb505b;
+    }
+  }
   &:not(:last-child) {
     padding-right: 0.6cqw;
   }
@@ -100,9 +112,19 @@
       content: '';
       position: absolute;
       left: 0;
-      height: 60%;
+      height: 72%;
       border-left: 1px solid var(--line);
     }
+  }
+}
+.trend-heading {
+  border-top: 1px solid #edf1f8;
+  padding-top: 12px;
+  h3 {
+    margin: 0;
+    color: var(--ink);
+    font-size: 14px;
+    font-weight: 600;
   }
 }
 .legend,
@@ -119,12 +141,13 @@
 }
 .legend {
   justify-content: flex-end;
-  padding-right: 20px;
   color: #53617c;
   font-size: 12px;
   gap: 18px;
 }
 .trend {
+  // 画布由容器决定尺寸，避免缩放时旧画布反向撑高滚动区域。
+  contain: size;
   flex: 1;
   min-height: 198px;
   min-width: 0;
@@ -261,12 +284,51 @@
     &:nth-child(4) i {
       background-position: right bottom;
     }
-    span:last-child {
-      margin-left: auto;
-      white-space: nowrap;
-      color: var(--muted);
-      font-size: 12px;
+    @media (hover: hover) {
+      position: relative;
+      isolation: isolate;
+      &::before {
+        content: '';
+        position: absolute;
+        inset: 1px -8px;
+        z-index: -1;
+        border-radius: 6px;
+      }
+      &:hover::before {
+        background: #f5f8fe;
+      }
+      &:hover b {
+        color: #2554b6;
+      }
+      @media (prefers-reduced-motion: no-preference) {
+        &::before {
+          transition: background-color 180ms ease;
+        }
+        b {
+          transition: color 180ms ease;
+        }
+        i {
+          transition: transform 180ms ease;
+        }
+        &:hover i {
+          transform: scale(1.06);
+        }
+      }
     }
+  }
+  &__action {
+    color: #53617c;
+    b {
+      color: #3969c4;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+  }
+  &__time {
+    margin-left: auto;
+    white-space: nowrap;
+    color: #69758c;
+    font-size: 12px;
   }
   &__user {
     display: flex;
@@ -333,7 +395,7 @@
       padding-block: 12px;
     }
     .trend {
-      min-height: 172px;
+      min-height: 156px;
     }
     .status {
       min-height: 150px;
@@ -392,7 +454,6 @@
   }
   .legend {
     justify-content: center;
-    padding-right: 0;
     gap: 12px;
   }
   .operations li {
@@ -406,6 +467,10 @@
   }
 }
 @container (width < 490px) {
+  .trend-heading {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
   .indicators {
     grid-template-columns: 1fr;
   }
@@ -427,7 +492,8 @@
   .stat strong {
     font-size: 17px;
   }
-  .stat {
+  .stat,
+  .operations__action {
     font-size: 12px;
   }
   .legend {

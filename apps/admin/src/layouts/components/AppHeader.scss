@@ -6,7 +6,7 @@
   height: 66px;
   padding: 0 26px;
 
-  button,
+  > button,
   a {
     display: inline-flex;
     align-items: center;
@@ -26,7 +26,8 @@
       background var(--shell-motion),
       color var(--shell-motion);
 
-    &:hover {
+    &:hover,
+    &:has(+ :popover-open) {
       color: var(--shell-accent);
       background: var(--shell-hover);
     }
@@ -39,9 +40,9 @@
     padding: 0;
     color: #15223a;
     font:
-      700 21px 'Segoe UI',
+      700 20px 'Segoe UI',
       sans-serif;
-    letter-spacing: -0.65px;
+    letter-spacing: -0.55px;
 
     &:hover {
       background: transparent;
@@ -58,7 +59,7 @@
 
     a {
       flex: none;
-      font-size: 15px;
+      font-size: 14px;
       padding: 0 16px;
     }
 
@@ -69,70 +70,117 @@
     }
   }
 
+  &__panel {
+    position: fixed;
+    inset: var(--panel-top) var(--panel-right) auto auto;
+    max-width: calc(100vw - 20px);
+    max-height: calc(100dvh - var(--panel-top) - 10px);
+    margin: 0;
+    padding: 0;
+    overflow: auto;
+    overscroll-behavior: contain;
+    color: inherit;
+    font-size: 13px;
+    line-height: 1.5;
+    background: white;
+    border: 1px solid var(--shell-line);
+    border-radius: 14px;
+    box-shadow:
+      0 12px 38px #1a345516,
+      0 2px 6px #1a345509;
+
+    &:popover-open {
+      animation: panel-in var(--shell-motion);
+    }
+
+    @media (max-width: 600px) {
+      right: 10px;
+    }
+  }
+
   &__help {
-    display: grid;
-    gap: 10px;
+    padding: 5px;
 
     a {
       display: flex;
-      align-items: center;
-      gap: 20px;
-      color: inherit;
-    }
-    a:hover {
-      color: var(--ant-color-primary-text);
+      gap: 26px;
+      padding: 0 12px;
     }
     a > span {
       transform: rotate(45deg);
-      font-size: 12px;
+      color: var(--shell-muted);
+      font-size: 11px;
     }
   }
 
   &__search {
-    width: clamp(180px, 18vw, 240px);
-    height: 35px;
-    margin: 0 8px 0 auto;
+    width: clamp(180px, 17vw, 232px);
+    height: 34px;
+    margin: 0 6px 0 auto;
     color: var(--shell-muted);
+    font-size: 13px;
+    border-radius: 9px;
 
     kbd {
-      padding: 1px 6px;
+      padding: 2px 5px;
       font:
-        12px 'Segoe UI',
+        11px 'Segoe UI',
         sans-serif;
       color: var(--shell-muted);
+      background: #f8f9fd;
       border: 1px solid var(--shell-line);
       border-radius: 4px;
     }
   }
 
   .app-header__icon {
-    flex: 0 0 36px;
+    position: relative;
+    flex: 0 0 34px;
+    height: 34px;
     padding: 0;
-    font-size: 18px;
+    font-size: 17px;
+  }
+
+  &__badge {
+    position: absolute;
+    top: -2px;
+    right: -2px;
+    min-width: 17px;
+    padding: 0 3px;
+    border: 2px solid #f5f6fc;
+    border-radius: 10px;
+    background: #f45e69;
+    color: white;
+    font:
+      600 10px/13px 'Segoe UI',
+      sans-serif;
+  }
+
+  &__divider {
+    height: 18px;
+    border-left: 1px solid #dce2ee;
   }
 
   .app-header__account {
-    gap: 10px;
-    padding: 0 4px;
+    gap: 8px;
+    padding: 0 6px 0 3px;
+    font-size: 13px;
     font-weight: 500;
 
-    &::before {
-      content: '';
-      height: 18px;
-      margin-right: 10px;
-      border-left: 1px solid var(--shell-line);
+    img {
+      border-radius: 50%;
+      box-shadow: 0 0 0 1px white;
     }
-  }
 
-  &__avatar {
-    display: grid;
-    place-items: center;
-    width: 33px;
-    height: 33px;
-    color: #315fbd;
-    font-size: 17px;
-    background: #d9e7ff;
-    border-radius: 50%;
+    > span:last-child {
+      color: var(--shell-muted);
+      font-size: 10px;
+      transition: transform var(--shell-motion);
+    }
+
+    &:has(+ :popover-open) > span:last-child {
+      transform: rotate(180deg);
+    }
   }
 
   @media (max-width: 1050px) {
@@ -147,7 +195,7 @@
       padding: 0 10px;
       font-size: 14px;
     }
-    &__account > span:last-child,
+    .app-header__account > span,
     &__search kbd {
       display: none;
     }
@@ -155,7 +203,7 @@
 
   @media (max-width: 860px) {
     &__brand span,
-    .app-header__account::before {
+    &__divider {
       display: none;
     }
     &__search {
@@ -184,5 +232,12 @@
     .app-header__icon {
       flex-basis: 30px;
     }
+  }
+}
+
+@keyframes panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
   }
 }

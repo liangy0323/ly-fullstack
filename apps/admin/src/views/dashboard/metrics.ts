@@ -29,14 +29,30 @@ const SERIES = [
 ];
 
 /**
- * 今日读数独立于趋势图周期，今日访问量与浏览量曲线末项一致。
+ * 昨日为零时没有可比较的基数。
  */
-export const DAILY_STATS = [
-  { title: '用户总数', value: 12846, kind: 'group' },
-  { title: '今日新增', value: 198, kind: 'signup' },
-  { title: '今日访问量', value: SERIES[0].values.at(-1)!, kind: 'visits' },
-  { title: '在线人数', value: 386, kind: 'online' },
-] as const;
+export function getDailyChange(value: number, previous: number) {
+  const rate = previous ? ((value - previous) / Math.abs(previous)) * 100 : 0;
+  return {
+    direction: Math.sign(rate),
+    change: previous ? (rate > 0 ? '+' : '') + rate.toFixed(1) + '%' : '—',
+  };
+}
+
+const USER_TOTAL = 12846;
+const NET_GROWTH = 176;
+
+/**
+ * 今日概览独立于趋势周期，用户总数和访问量与下方的净增长、浏览量样例对齐。
+ */
+export const DAILY_STATS = (
+  [
+    { title: '用户总数', value: USER_TOTAL, previous: USER_TOTAL - NET_GROWTH, kind: 'group' },
+    { title: '今日新增', value: 198, previous: 188, kind: 'signup' },
+    { title: '今日访问量', value: SERIES[0].values.at(-1)!, previous: SERIES[0].values.at(-2)!, kind: 'visits' },
+    { title: '在线人数', value: 386, previous: 391, kind: 'online' },
+  ] as const
+).map((stat) => ({ ...stat, ...getDailyChange(stat.value, stat.previous) }));
 
 export const RESPONSE_TIME = 42;
 
@@ -74,15 +90,15 @@ export const INDICATORS = [
     unit: '',
     color: '#ff983f',
     type: 'bar',
-    values: [-42, -76, 69, 97, 62, 37, -56, -82, 47, 65, 105, -44, 142, 176],
+    values: [-42, -76, 69, 97, 62, 37, -56, -82, 47, 65, 105, -44, 142, NET_GROWTH],
   },
 ] as const;
 
 export const RECENT_OPERATIONS = [
-  { user: '林知远', action: '更新了「运营专员」的菜单权限', time: '5 分钟前' },
-  { user: '陈雨晴', action: '为张明开通了管理后台账号', time: '18 分钟前' },
-  { user: '陆泽宇', action: '将「登录日志」移至日志审计分组', time: '32 分钟前' },
-  { user: '苏可', action: '在研发中心下新增前端组', time: '1 小时前' },
+  { user: '林知远', prefix: '更新了', target: '运营专员', suffix: '的菜单权限', time: '5 分钟前' },
+  { user: '陈雨晴', prefix: '为', target: '张明', suffix: '开通了管理后台账号', time: '18 分钟前' },
+  { user: '陆泽宇', prefix: '将', target: '登录日志', suffix: '移至日志审计分组', time: '32 分钟前' },
+  { user: '苏可', prefix: '在研发中心下新增', target: '前端组', suffix: '', time: '1 小时前' },
 ];
 
 const DEVICES = [

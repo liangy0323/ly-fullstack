@@ -1,0 +1,74 @@
+.base-scrollbar {
+  position: relative;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+
+  &__viewport {
+    height: 100%;
+    overflow: auto;
+    overscroll-behavior: contain;
+    outline-offset: -2px;
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+  }
+  &__content {
+    display: flow-root;
+    min-width: min-content;
+  }
+  &__track {
+    position: absolute;
+    z-index: 1;
+    touch-action: none;
+    user-select: none;
+    opacity: 0;
+    transition: opacity 180ms ease;
+
+    &--vertical {
+      inset: 4px 0 4px auto;
+      width: 12px;
+      padding-inline: 3px;
+    }
+    &--horizontal {
+      inset: auto 4px 0 4px;
+      height: 12px;
+      padding-block: 3px;
+    }
+  }
+  &__thumb {
+    width: 100%;
+    height: 100%;
+    border-radius: 6px;
+    background: #c9d2e6;
+    transition: background-color 180ms ease;
+    cursor: pointer;
+  }
+  &:hover &__track,
+  &:focus-within &__track,
+  &--dragging &__track {
+    opacity: 1;
+  }
+  &__thumb:hover,
+  &--dragging &__thumb {
+    background: #93a4c4;
+  }
+  @media (hover: none) {
+    &__track {
+      opacity: 1;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    &__track,
+    &__thumb {
+      transition: none;
+    }
+  }
+  @media (forced-colors: active) {
+    &__thumb {
+      background: CanvasText;
+    }
+  }
+}

@@ -1,6 +1,6 @@
 import { graphic } from '@repo/charts';
 
-import { getDates, INDICATORS } from './metrics';
+import { getDailyChange, getDates, INDICATORS } from './metrics';
 
 import type { ChartOption } from '@repo/charts';
 import type { getMetrics } from './metrics';
@@ -24,7 +24,7 @@ const fade = (color: string) =>
  * 三项访问指标共用日期轴，指针悬停时按同一天对比数值。
  */
 export const getTrendOption = ({ dates, series }: ReturnType<typeof getMetrics>): ChartOption => ({
-  grid: { top: 16, right: 21, left: 48, bottom: 28 },
+  grid: { top: 10, right: 21, left: 48, bottom: 28 },
   tooltip: {
     ...TOOLTIP,
     trigger: 'axis',
@@ -161,13 +161,11 @@ export function getIndicators() {
   return INDICATORS.map((item) => {
     const value = item.values.at(-1)!;
     const previous = item.values.at(-2)!;
-    const rate = ((value - previous) / Math.abs(previous)) * 100;
     const growth = item.kind === 'growth';
     return {
       title: item.title,
       value: (growth && value > 0 ? '+' : '') + value.toLocaleString('zh-CN') + item.unit,
-      decreased: rate < 0,
-      change: (rate > 0 ? '+' : '') + rate.toFixed(1) + '%',
+      ...getDailyChange(value, previous),
       changeColor: growth ? '#bc560b' : '#078c59',
       option: getIndicatorOption(item, dates),
     };
