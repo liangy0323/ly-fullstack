@@ -6,7 +6,7 @@
 
   h1 {
     margin: 0;
-    color: #16243c;
+    color: var(--shell-heading);
     font-size: 21px;
     line-height: 1.4;
   }
@@ -40,18 +40,18 @@
       width: 88px;
       height: 88px;
       transform: scaleY(0.56) rotate(45deg);
-      background: linear-gradient(135deg, #fff, #ebf3ff);
-      border: 2px solid white;
+      background: linear-gradient(135deg, light-dark(#fff, #314c79), light-dark(#ebf3ff, #1d2b45));
+      border: 2px solid light-dark(white, #425d8d);
       border-radius: 18px;
       box-shadow:
-        4px 4px 0 #cedeff,
+        4px 4px 0 light-dark(#cedeff, #1b2941),
         10px 10px 26px #4279fa26;
     }
 
     &::after {
       bottom: -12px;
       z-index: -2;
-      background: #dfebff;
+      background: light-dark(#dfebff, #263b5b);
     }
 
     img {

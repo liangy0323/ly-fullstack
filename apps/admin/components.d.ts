@@ -34,6 +34,7 @@ declare module 'vue' {
     LogoutOutlined: typeof import('@antdv-next/icons')['LogoutOutlined']
     MenuFoldOutlined: typeof import('@antdv-next/icons')['MenuFoldOutlined']
     MenuUnfoldOutlined: typeof import('@antdv-next/icons')['MenuUnfoldOutlined']
+    MoonOutlined: typeof import('@antdv-next/icons')['MoonOutlined']
     QuestionCircleOutlined: typeof import('@antdv-next/icons')['QuestionCircleOutlined']
     RightOutlined: typeof import('@antdv-next/icons')['RightOutlined']
     RouterLink: typeof import('vue-router')['RouterLink']
@@ -41,6 +42,7 @@ declare module 'vue' {
     SearchOutlined: typeof import('@antdv-next/icons')['SearchOutlined']
     SettingOutlined: typeof import('@antdv-next/icons')['SettingOutlined']
     ShrinkOutlined: typeof import('@antdv-next/icons')['ShrinkOutlined']
+    SunOutlined: typeof import('@antdv-next/icons')['SunOutlined']
     UndoOutlined: typeof import('@antdv-next/icons')['UndoOutlined']
     UserOutlined: typeof import('@antdv-next/icons')['UserOutlined']
   }

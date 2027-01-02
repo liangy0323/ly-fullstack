@@ -18,17 +18,17 @@ import { HOME } from '@/constants';
   place-content: center;
   justify-items: center;
   min-height: 100dvh;
-  background: radial-gradient(ellipse at 50% 30%, #fff 20%, #eef3ff);
+  background: radial-gradient(ellipse at 50% 30%, light-dark(#fff, #18253e) 20%, light-dark(#eef3ff, #0e1016));
 
   h1 {
     margin: 16px 0 0;
-    color: #172743;
+    color: light-dark(#172743, #eef2fa);
     font-size: 24px;
   }
 
   p {
     margin: 8px 0 28px;
-    color: #66738e;
+    color: light-dark(#66738e, #a0acc1);
   }
 
   a {

@@ -8,7 +8,35 @@ body {
   margin: 0;
 }
 
+.admin-theme {
+  color-scheme: light;
+
+  &--dark {
+    color-scheme: dark;
+  }
+}
+
 :focus-visible {
   outline: 2px solid #4279fa;
   outline-offset: 2px;
+}
+
+// 让控件直接使用新主题颜色，避免圆形揭幕时搜索框和选择器还在单独变色。
+:root:active-view-transition .admin-theme * {
+  transition: none !important;
+}
+
+// 新主题从按钮中心向外展开，避免默认交叉淡化让两套配色重叠。
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(root) {
+  z-index: 1;
+}
+
+::view-transition-new(root) {
+  z-index: 2;
 }

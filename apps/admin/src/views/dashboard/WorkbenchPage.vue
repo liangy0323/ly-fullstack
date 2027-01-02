@@ -131,7 +131,9 @@
 </template>
 
 <script setup lang="ts">
-import { getDeviceOption, getTrendOption, getIndicators } from './charts';
+import { useColorMode } from '@/composables/useColorMode';
+
+import { getChartTheme, getDeviceOption, getTrendOption, getIndicators } from './charts';
 import { DAILY_STATS, RECENT_OPERATIONS, RESPONSE_TIME, getMetrics } from './metrics';
 import EntryArtwork from './components/EntryArtwork.vue';
 import RankingBadge from './components/RankingBadge.vue';
@@ -140,11 +142,13 @@ import WorkbenchChart from './components/WorkbenchChart.vue';
 
 const periods = [7, 14, 30].map((value) => ({ value, label: '近 ' + value + ' 天' }));
 const number = (value: number) => value.toLocaleString('zh-CN');
-const indicators = getIndicators();
+const { isDark } = useColorMode();
+const chartTheme = computed(() => getChartTheme(isDark.value));
+const indicators = computed(() => getIndicators(chartTheme.value));
 const days = ref(14);
 const metrics = computed(() => getMetrics(days.value));
-const trend = computed(() => getTrendOption(metrics.value));
-const distribution = computed(() => getDeviceOption(metrics.value.devices));
+const trend = computed(() => getTrendOption(metrics.value, chartTheme.value));
+const distribution = computed(() => getDeviceOption(metrics.value.devices, chartTheme.value));
 </script>
 
 <style scoped lang="scss" src="./WorkbenchPage.scss"></style>

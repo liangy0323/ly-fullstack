@@ -18,7 +18,7 @@
 
     &:hover,
     &:focus-within {
-      scrollbar-color: #c9d2e6 transparent;
+      scrollbar-color: light-dark(#c9d2e6, #444f64) transparent;
     }
   }
 
@@ -105,7 +105,7 @@
   }
 
   button.app-sidebar__toggle {
-    color: #1b2b45;
+    color: var(--shell-heading);
     font-weight: 600;
 
     &[aria-expanded='false'] .app-sidebar__arrow {
@@ -178,7 +178,7 @@
     background: inherit;
 
     &:not(.app-sidebar--collapsed) {
-      box-shadow: 12px 0 24px #263e6614;
+      box-shadow: 12px 0 24px light-dark(#263e6614, #0004);
     }
   }
 }

@@ -9,31 +9,39 @@
   >
     <defs>
       <linearGradient :id="id + '-flow'" gradientUnits="userSpaceOnUse" x2="110">
-        <stop stop-color="#b3c9fe" stop-opacity="0" />
-        <stop offset=".55" stop-color="#b6ccff" stop-opacity=".6" />
-        <stop offset="1" stop-color="#9ab6ff" stop-opacity=".85" />
+        <stop stop-color="light-dark(#b3c9fe, #3a5ba8)" stop-opacity="0" />
+        <stop offset=".55" stop-color="light-dark(#b6ccff, #385591)" stop-opacity=".6" />
+        <stop offset="1" stop-color="light-dark(#9ab6ff, #537acc)" stop-opacity=".85" />
       </linearGradient>
       <path v-for="(path, i) in streams" :id="id + '-stream-' + i" :key="i" :d="path" pathLength="100" />
       <linearGradient :id="id + '-edge'">
-        <stop stop-color="#dfe8ff" />
-        <stop offset=".08" stop-color="#f6faff" />
-        <stop offset=".43" stop-color="#fafbff" />
-        <stop offset=".55" stop-color="#c9d9ff" />
-        <stop offset=".81" stop-color="#eff4ff" />
-        <stop offset="1" stop-color="#c6d4ff" />
+        <stop stop-color="light-dark(#dfe8ff, #304e85)" />
+        <stop offset=".08" stop-color="light-dark(#f6faff, #43629e)" />
+        <stop offset=".43" stop-color="light-dark(#fafbff, #3b5387)" />
+        <stop offset=".55" stop-color="light-dark(#c9d9ff, #203256)" />
+        <stop offset=".81" stop-color="light-dark(#eff4ff, #334e81)" />
+        <stop offset="1" stop-color="light-dark(#c6d4ff, #29457b)" />
       </linearGradient>
       <linearGradient :id="id + '-lid'" x2=".8" y2="1">
-        <stop stop-color="#fff" />
-        <stop offset="1" stop-color="#e4eaff" />
+        <stop stop-color="light-dark(#fff, #536fae)" />
+        <stop offset="1" stop-color="light-dark(#e4eaff, #263e6b)" />
       </linearGradient>
       <g :id="id + '-unit'">
-        <path d="M-62 0v18q0 5 9 8l42 14q11 3 22 0l42-14q9-3 9-8V0" :fill="'url(#' + id + '-edge)'" stroke="#d6e1fa" />
+        <path
+          d="M-62 0v18q0 5 9 8l42 14q11 3 22 0l42-14q9-3 9-8V0"
+          :fill="'url(#' + id + '-edge)'"
+          stroke="light-dark(#d6e1fa, #405d92)"
+        />
         <path
           d="M-54-6-11-21Q0-25 11-21L54-6Q70 0 54 6L11 21Q0 25-11 21L-54 6Q-70 0-54-6Z"
           :fill="'url(#' + id + '-lid)'"
-          stroke="#cad9ff"
+          stroke="light-dark(#cad9ff, #688acc)"
         />
-        <path d="M-61 1Q-60 4-54 6L-11 21Q0 25 11 21L54 6Q60 4 61 1" stroke="white" stroke-width="2" />
+        <path
+          d="M-61 1Q-60 4-54 6L-11 21Q0 25 11 21L54 6Q60 4 61 1"
+          stroke="light-dark(white, #86afff)"
+          stroke-width="2"
+        />
         <g transform="matrix(1 .34 0 1 -49 18)">
           <ellipse v-for="n in 3" :key="n" :cx="n * 7" rx="2" ry="2.7" fill="#40ceae" />
         </g>
@@ -84,7 +92,7 @@ const streams = [
     }
   }
   &__layer {
-    filter: drop-shadow(0 6px 5px #4d6bca2e);
+    filter: drop-shadow(0 6px 5px light-dark(#4d6bca2e, #060a1880));
     @media (prefers-reduced-motion: no-preference) {
       animation: hover-layer 6s ease-in-out infinite;
     }

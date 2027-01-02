@@ -1,6 +1,6 @@
 .page-menu {
   padding: clamp(16px, 2.5cqw, 30px);
-  color: #253551;
+  color: light-dark(#253551, #ced6e7);
 
   &__header,
   &__note,
@@ -20,7 +20,7 @@
   h1 {
     font-size: 21px;
     line-height: 1.4;
-    color: #16243c;
+    color: var(--shell-heading);
     margin: 0;
   }
 
@@ -70,10 +70,10 @@
   }
 
   th {
-    color: #4d5f7b;
+    color: light-dark(#4d5f7b, #b0bcd1);
     height: 44px;
     font-weight: 500;
-    background: #f6f8fc;
+    background: light-dark(#f6f8fc, #191e29);
 
     &:first-child {
       width: 36%;
@@ -89,7 +89,7 @@
 
   td {
     height: 51px;
-    border-top: 1px solid #e9edf5;
+    border-top: 1px solid var(--shell-divider);
   }
 
   &__mode {
@@ -97,14 +97,14 @@
   }
 
   tbody tr:hover {
-    background: #f8faff;
+    background: light-dark(#f8faff, #181d28);
   }
 
   &__name {
     gap: 9px;
     padding-left: calc(var(--depth) * 24px);
     > :nth-child(2) {
-      color: #607292;
+      color: light-dark(#607292, #a0acc1);
       font-size: 16px;
     }
   }
@@ -147,15 +147,15 @@
     line-height: 19px;
     font-size: 12px;
     border-radius: 5px;
-    color: #5c6a82;
-    background: #eef1f7;
+    color: light-dark(#5c6a82, #b0bcd1);
+    background: light-dark(#eef1f7, #242b39);
     &--directory {
-      color: #295fd9;
-      background: #eaf1ff;
+      color: light-dark(#295fd9, #91b4ff);
+      background: light-dark(#eaf1ff, #213353);
     }
     &--button {
-      color: #007e78;
-      background: #e2f8f5;
+      color: light-dark(#007e78, #52d8c6);
+      background: light-dark(#e2f8f5, #183936);
     }
   }
 

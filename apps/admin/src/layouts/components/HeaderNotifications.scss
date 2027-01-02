@@ -19,14 +19,14 @@
       color var(--shell-motion);
 
     &:disabled {
-      color: #96a2b8;
+      color: light-dark(#96a2b8, #8490a6);
       cursor: default;
     }
   }
 
   h3 {
     margin: 0;
-    color: #18263e;
+    color: var(--shell-heading);
     font-size: 15px;
     font-weight: 600;
   }
@@ -45,7 +45,7 @@
     button {
       height: 24px;
       &:enabled:hover {
-        color: #184bb7;
+        color: light-dark(#184bb7, #b3cbff);
       }
     }
   }
@@ -54,7 +54,7 @@
     display: flex;
     gap: 22px;
     padding: 0 18px;
-    border-bottom: 1px solid #edf0f6;
+    border-bottom: 1px solid var(--shell-divider);
 
     button {
       height: 38px;
@@ -77,7 +77,7 @@
       padding: 0 4px;
       border-radius: 5px;
       color: var(--shell-accent);
-      background: #edf3ff;
+      background: light-dark(#edf3ff, #2d3c58);
       font-size: 11px;
     }
   }
@@ -98,7 +98,7 @@
     font-size: 13px;
 
     &:hover {
-      background: #f5f8fe;
+      background: light-dark(#f5f8fe, #293141);
     }
   }
 
@@ -110,26 +110,26 @@
     height: 34px;
     border-radius: 10px;
     font-size: 17px;
-    color: #3976f6;
-    background: #ebf2ff;
+    color: light-dark(#3976f6, #88aeff);
+    background: light-dark(#ebf2ff, #293b5e);
 
     &.is-service {
-      color: #0b9c7f;
-      background: #e5f8f3;
+      color: light-dark(#0b9c7f, #50d8b8);
+      background: light-dark(#e5f8f3, #1c403e);
     }
     &.is-team {
-      color: #8660dc;
-      background: #f1edff;
+      color: light-dark(#8660dc, #be9aff);
+      background: light-dark(#f1edff, #372e53);
     }
     &.is-login {
-      color: #e68b23;
-      background: #fff4e4;
+      color: light-dark(#e68b23, #ffb766);
+      background: light-dark(#fff4e4, #483728);
     }
   }
 
   .is-unread &__title {
     font-weight: 600;
-    color: #202e46;
+    color: var(--shell-heading);
   }
 
   &__title i {
@@ -139,7 +139,7 @@
     width: 6px;
     height: 6px;
     border-radius: 50%;
-    background: #4279fa;
+    background: light-dark(#4279fa, #709eff);
   }
 
   &__text {

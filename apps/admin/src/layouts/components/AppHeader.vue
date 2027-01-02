@@ -28,6 +28,10 @@
       <template #prefix><SearchOutlined /></template>
       <template #suffix><kbd>Ctrl K</kbd></template>
     </ASelect>
+    <button type="button" class="app-header__icon" :title="modeLabel" :aria-label="modeLabel" @click="toggleMode">
+      <SunOutlined v-if="isDark" />
+      <MoonOutlined v-else />
+    </button>
     <button type="button" aria-label="帮助" title="帮助" class="app-header__icon" popovertarget="header-help">
       <QuestionCircleOutlined />
     </button>
@@ -84,6 +88,7 @@ import { useRoute, useRouter } from 'vue-router';
 
 import avatar from '@/assets/images/admin-avatar.webp';
 import logo from '@/assets/images/logo.svg';
+import { useColorMode } from '@/composables/useColorMode';
 import { HOME } from '@/constants';
 import { WORKSPACE_ROUTES } from '@/router/modules/workspace';
 import { WORKSPACES } from '@/utils/menu';
@@ -98,6 +103,8 @@ import type { SelectRef } from 'antdv-next';
 
 const route = useRoute();
 const router = useRouter();
+const { isDark, toggleMode } = useColorMode();
+const modeLabel = computed(() => (isDark.value ? '切换到浅色模式' : '切换到深色模式'));
 const { activePanel, handleToggle, closePanel } = useHeaderPanels();
 const { notices, unreadCount, markRead, markAllRead } = useNotifications();
 const searchOptions = WORKSPACE_ROUTES.map(({ path, meta }) => ({ value: path, label: meta.title }));

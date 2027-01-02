@@ -6,16 +6,17 @@
   pointer-events: none;
   color: var(--primary);
   --highlight: #a4d5ff;
-  --porcelain: color-mix(in srgb, currentColor 6%, white);
-  --edge: color-mix(in srgb, currentColor 19%, white);
-  --rim: color-mix(in srgb, currentColor 45%, white);
+  --glint: light-dark(white, #5674af);
+  --porcelain: light-dark(color-mix(in srgb, currentColor 6%, white), #23365b);
+  --edge: color-mix(in srgb, currentColor 19%, light-dark(white, #172441));
+  --rim: color-mix(in srgb, currentColor 45%, light-dark(white, #273758));
   --shadow: color-mix(in srgb, currentColor 57%, #131d3b);
   &.visits {
     --accent: #ff8b24;
     --highlight: #ffdd9e;
   }
   &.online {
-    color: #8469f6;
+    color: light-dark(#8469f6, #b099ff);
     --highlight: #ccbaff;
   }
   @media (prefers-reduced-motion: no-preference) {

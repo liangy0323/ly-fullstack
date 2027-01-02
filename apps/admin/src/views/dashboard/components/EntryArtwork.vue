@@ -2,12 +2,12 @@
   <svg class="entry-art" :class="kind" viewBox="0 0 240 190" fill="none" aria-hidden="true" focusable="false">
     <defs>
       <linearGradient :id="id + '-porcelain'" x2="0.78" y2="1">
-        <stop stop-color="white" />
+        <stop stop-color="var(--glint)" />
         <stop offset="1" stop-color="var(--porcelain)" />
       </linearGradient>
       <linearGradient :id="id + '-edge'">
         <stop stop-color="var(--edge)" />
-        <stop offset=".45" stop-color="white" />
+        <stop offset=".45" stop-color="var(--glint)" />
         <stop offset=".53" stop-color="var(--edge)" />
         <stop offset="1" stop-color="var(--rim)" />
       </linearGradient>
@@ -54,7 +54,7 @@
           stroke="var(--rim)"
         />
         <rect x="-54" y="-44" width="108" height="88" rx="11" :fill="paint('porcelain')" stroke="var(--rim)" />
-        <rect x="-52" y="-42" width="104" height="84" rx="10" stroke="white" />
+        <rect x="-52" y="-42" width="104" height="84" rx="10" stroke="var(--glint)" />
       </g>
     </defs>
     <rect width="240" height="190" :fill="paint('dots')" :mask="paint('mask')" />
