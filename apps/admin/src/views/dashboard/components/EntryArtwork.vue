@@ -1,5 +1,5 @@
 <template>
-  <svg class="entry-art" viewBox="0 0 240 190" fill="none" aria-hidden="true" focusable="false">
+  <svg class="entry-art" :class="kind" viewBox="0 0 240 190" fill="none" aria-hidden="true" focusable="false">
     <defs>
       <linearGradient :id="id + '-porcelain'" x2="0.78" y2="1">
         <stop stop-color="white" />
@@ -13,7 +13,7 @@
       </linearGradient>
       <linearGradient :id="id + '-accent'" x2=".32" y2="1">
         <stop stop-color="var(--highlight)" />
-        <stop offset="1" stop-color="currentColor" />
+        <stop offset="1" stop-color="var(--accent, currentColor)" />
       </linearGradient>
       <linearGradient :id="id + '-glass'" x2="1" y2=".85">
         <stop stop-color="white" stop-opacity=".95" />
@@ -88,7 +88,7 @@
         <ellipse cx="172" cy="148" rx="30" ry="13" fill="var(--shadow)" opacity=".23" :filter="paint('blur')" />
         <ellipse cx="172" cy="136" rx="31" ry="19" :fill="paint('edge')" stroke="var(--rim)" />
         <ellipse cx="172" cy="132" rx="31" ry="19" fill="white" stroke="var(--rim)" />
-        <ellipse cx="172" cy="132" rx="26" ry="15.5" :fill="paint('accent')" />
+        <ellipse cx="172" cy="132" rx="26" ry="15.5" fill="#42cea4" />
         <ellipse cx="172" cy="132" rx="22" ry="12.5" stroke="white" opacity=".52" />
         <path d="M162 132h20m-10-6v12" stroke="white" stroke-width="3.5" stroke-linecap="round" />
       </g>
@@ -153,7 +153,7 @@
           </g>
         </g>
       </g>
-      <g class="entry-art__pointer" stroke-linejoin="round">
+      <g class="entry-art__pointer" color="var(--accent)" stroke-linejoin="round">
         <path d="m163 96 10 37 8-10 11 12 7-6-11-12 13-3Z" fill="var(--shadow)" opacity=".3" :filter="paint('blur')" />
         <path d="m163 88 10 37 8-10 11 12 7-6-11-12 13-3Z" fill="currentColor" stroke="currentColor" stroke-width="3" />
         <path

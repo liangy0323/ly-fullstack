@@ -1,9 +1,8 @@
 .entry-art {
-  width: 46%;
-  height: 86%;
-  position: absolute;
-  right: 3%;
-  top: 7%;
+  width: 48%;
+  max-width: 88px;
+  min-width: 0;
+  height: auto;
   pointer-events: none;
   color: var(--primary);
   --highlight: #a4d5ff;
@@ -11,6 +10,14 @@
   --edge: color-mix(in srgb, currentColor 19%, white);
   --rim: color-mix(in srgb, currentColor 45%, white);
   --shadow: color-mix(in srgb, currentColor 57%, #131d3b);
+  &.visits {
+    --accent: #ff8b24;
+    --highlight: #ffdd9e;
+  }
+  &.online {
+    color: #8469f6;
+    --highlight: #ccbaff;
+  }
   @media (prefers-reduced-motion: no-preference) {
     &__float {
       animation: float 6.5s ease-in-out infinite;

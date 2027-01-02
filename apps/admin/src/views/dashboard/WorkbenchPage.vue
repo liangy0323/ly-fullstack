@@ -1,73 +1,51 @@
 <template>
   <section class="page-workbench">
-    <header class="heading">
-      <h1>工作台</h1>
-      <span class="date"><CalendarOutlined />{{ today }}</span>
-    </header>
-
-    <section class="stats" aria-label="今日概览">
-      <article v-for="stat in DAILY_STATS" :key="stat.kind" class="stat">
-        <span>{{ stat.title }}</span>
-        <strong>{{ number(stat.value) }}</strong>
-        <small>
-          {{ stat.kind === 'online' ? '较昨日同期' : '较昨日' }}
-          <b :class="{ down: stat.value < stat.previous }">
-            {{ stat.value < stat.previous ? '↓' : '↑' }}
-            {{ ((Math.abs(stat.value - stat.previous) / stat.previous) * 100).toFixed(1) }}%
-          </b>
-        </small>
-        <EntryArtwork :kind="stat.kind" />
-      </article>
-    </section>
-
-    <div class="charts charts--traffic">
-      <section class="panel">
-        <header class="panel-head">
-          <h2>访问趋势</h2>
-          <div class="metrics" role="group" aria-label="选择指标">
-            <button
-              v-for="(metric, i) in metrics.series"
-              :key="metric.name"
-              type="button"
-              :aria-pressed="selected === i"
-              @click="selected = i"
-            >
-              {{ metric.name }}
-            </button>
-          </div>
-          <div class="period" role="group" aria-label="统计周期">
-            <button v-for="n in [7, 14, 30]" :key="n" type="button" :aria-pressed="days === n" @click="days = n">
-              近 {{ n }} 天
-            </button>
-          </div>
+    <h1>工作台</h1>
+    <div class="overview">
+      <section class="panel traffic">
+        <header>
+          <h2>数据概览</h2>
+          <ASelect v-model:value="days" size="small" aria-label="统计周期" :options="periods" />
         </header>
-
+        <div class="stats" aria-label="今日概览">
+          <article v-for="stat in DAILY_STATS" :key="stat.kind" class="stat">
+            <div>{{ stat.title }}<strong>{{ number(stat.value) }}</strong></div>
+            <EntryArtwork :kind="stat.kind" />
+          </article>
+        </div>
+        <div class="legend">
+          <span v-for="metric in metrics.series" :key="metric.name">
+            <i :style="{ background: metric.color }" />{{ metric.name }}
+          </span>
+        </div>
         <WorkbenchChart
           class="trend"
           :option="trend"
-          :label="
-            '近' + days + '天' + active.name + '趋势，合计' + active.total + '，单日峰值' + Math.max(...active.data)
-          "
+          :label="'近' + days + '天浏览量、访客数和活跃用户趋势，合计浏览量' + number(metrics.total)"
         />
       </section>
-      <section class="panel">
-        <header class="panel-head">
-          <h2>终端分布</h2>
-          <span>近 {{ days }} 天 {{ active.name }}</span>
-          <span v-if="active.change !== null" class="comparison"
-            >较上期 {{ active.change < 0 ? '↓' : '↑' }} {{ Math.abs(active.change).toFixed(1) }}%</span
-          >
-        </header>
+
+      <section class="panel status">
+        <ServerArtwork />
+        <h2>系统运行状态</h2>
+        <div class="status__state"><i />运行正常</div>
+        <div class="status__details">
+          <span>可用率<strong>99.98%</strong></span>
+          <span>响应时间<strong>{{ RESPONSE_TIME }} ms</strong></span>
+        </div>
+      </section>
+
+      <section class="panel terminals">
+        <h2>终端分布</h2>
         <div class="distribution">
           <div class="ring">
-            <WorkbenchChart class="ring__chart" :option="distribution" :label="active.name + '按终端分布'" />
-            <div class="ring__total"><span>{{ active.name }}</span><strong>{{ number(active.total) }}</strong></div>
+            <WorkbenchChart class="ring__chart" :option="distribution" :label="'近' + days + '天浏览量按终端分布'" />
+            <strong>{{ number(metrics.total) }}</strong>
           </div>
           <ul>
-            <li v-for="device in devices" :key="device.name">
+            <li v-for="device in metrics.devices" :key="device.name">
               <i :style="{ background: device.color }" />
               {{ device.name }}
-              <b>{{ number(device.value) }}</b>
               <span>{{ device.percent }}%</span>
             </li>
           </ul>
@@ -75,82 +53,74 @@
       </section>
     </div>
 
-    <div class="charts">
+    <div class="indicators">
+      <section v-for="item in indicators" :key="item.title" class="panel indicator">
+        <h2>{{ item.title }}</h2>
+        <div class="indicator__value">
+          <strong>{{ item.value }}</strong>
+          <span class="indicator__change" :style="{ color: item.changeColor }" title="较昨日">
+            <ArrowUpOutlined
+              :style="{ transform: item.decreased ? 'rotate(135deg)' : 'rotate(45deg)' }"
+              aria-hidden="true"
+            />
+            {{ item.change }}
+          </span>
+        </div>
+        <WorkbenchChart
+          class="spark"
+          :option="item.option"
+          :label="item.title + '近 14 天趋势，较昨日' + item.change"
+        />
+      </section>
+    </div>
+
+    <div class="activity">
       <section class="panel">
-        <header class="panel-head">
+        <header>
           <h2>最近操作</h2>
           <RouterLink :to="{ name: 'OperationLogs' }">全部日志 <RightOutlined /></RouterLink>
         </header>
         <ul class="operations">
           <li v-for="log in RECENT_OPERATIONS" :key="log.time">
-            <span class="operations__user"><i>{{ log.user[0] }}</i>{{ log.user }}</span>
-            <span>{{ log.module }}</span>
+            <span class="operations__user"><i aria-hidden="true" />{{ log.user }}</span>
             <span class="operations__action">{{ log.action }}</span>
             <span>{{ log.time }}</span>
           </li>
         </ul>
       </section>
       <section class="panel">
-        <header class="panel-head">
-          <h2>热门页面</h2>
-          <span>近 {{ days }} 天 浏览量</span>
-        </header>
+        <h2>热门页面</h2>
         <ol class="ranking">
-          <li v-for="(page, i) in ranking" :key="page.name">
+          <li v-for="(page, i) in metrics.ranking" :key="page.name">
             <RouterLink :to="{ name: page.name }">
               <span class="ranking__index">{{ i + 1 }}</span>
               {{ page.title }}
-              <span class="ranking__track"><i :style="{ width: (page.value / ranking[0].value) * 100 + '%' }" /></span>
+              <span class="ranking__track"
+                ><i :style="{ width: (page.value / metrics.ranking[0].value) * 100 + '%' }"
+              /></span>
               <b>{{ number(page.value) }}</b>
             </RouterLink>
           </li>
         </ol>
       </section>
     </div>
-
-    <div class="charts">
-      <section class="panel panel--contributions">
-        <ContributionCalendar />
-      </section>
-      <section class="panel">
-        <h2>快捷入口</h2>
-        <nav class="shortcuts" aria-label="快捷入口">
-          <RouterLink v-for="page in shortcuts" :key="page.name" :to="{ name: page.name }">
-            <component :is="page.icon" />{{ page.title }}
-          </RouterLink>
-        </nav>
-      </section>
-    </div>
   </section>
 </template>
-<script setup lang="ts">
-import { MENU_ROWS } from '@/utils/menu';
 
-import { getDeviceOption, getTrendOption } from './charts';
-import { DAILY_STATS, RECENT_OPERATIONS, getDevices, getMetrics, getRanking } from './metrics';
-import ContributionCalendar from './components/ContributionCalendar.vue';
+<script setup lang="ts">
+import { getDeviceOption, getTrendOption, getIndicators } from './charts';
+import { DAILY_STATS, RECENT_OPERATIONS, RESPONSE_TIME, getMetrics } from './metrics';
 import EntryArtwork from './components/EntryArtwork.vue';
+import ServerArtwork from './components/ServerArtwork.vue';
 import WorkbenchChart from './components/WorkbenchChart.vue';
 
-const shortcuts = MENU_ROWS.flatMap(({ item }) =>
-  item.type === 'MENU' && ['SystemUsers', 'SystemRoles', 'SystemMenu', 'MonitorServices'].includes(item.name)
-    ? [item]
-    : [],
-);
-const today = new Date().toLocaleDateString('zh-CN', {
-  year: 'numeric',
-  month: 'long',
-  day: 'numeric',
-  weekday: 'long',
-});
+const periods = [7, 14, 30].map((value) => ({ value, label: '近 ' + value + ' 天' }));
 const number = (value: number) => value.toLocaleString('zh-CN');
+const indicators = getIndicators();
 const days = ref(14);
-const selected = ref(0);
 const metrics = computed(() => getMetrics(days.value));
-const ranking = computed(() => getRanking(metrics.value.series[0].total));
-const active = computed(() => metrics.value.series[selected.value]);
-const devices = computed(() => getDevices(active.value.total, active.value.shares));
-const trend = computed(() => getTrendOption(metrics.value.dates, active.value.name, active.value.data));
-const distribution = computed(() => getDeviceOption(devices.value));
+const trend = computed(() => getTrendOption(metrics.value));
+const distribution = computed(() => getDeviceOption(metrics.value.devices));
 </script>
+
 <style scoped lang="scss" src="./WorkbenchPage.scss"></style>

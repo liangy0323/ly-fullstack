@@ -1,44 +1,95 @@
 import { MENU_ROWS } from '@/utils/menu';
 
-// 最近 60 天的本地样例，末项为今天。
-const VISITS = [
-  3270, 4710, 6300, 5290, 6850, 5090, 4530, 5470, 5120, 7180, 6420, 4810, 3610, 5320, 5150, 4310, 5100, 7280, 4610,
-  6470, 5370, 3240, 4560, 5620, 6130, 4510, 5820, 4820, 5130, 5250, 4310, 6010, 5270, 6610, 4720, 5120, 6510, 6280,
-  5340, 4170, 5720, 6820, 5150, 7430, 6690, 5020, 3240, 4580, 4160, 6720, 5550, 4860, 5640, 8320, 6770, 5350, 6930,
-  6410, 7530, 7910,
-];
-
+// 按日对齐三条曲线，末项为今天。日期选择仅影响访问统计及其分布、排行。
 const SERIES = [
-  { name: '浏览量', shares: [0.562, 0.315], values: VISITS },
-  { name: '访客数', shares: [0.436, 0.472], values: VISITS.map((v, i) => Math.round(v * (0.36 + (i % 5) * 0.045))) },
-  { name: '新增用户', shares: [0.329, 0.519], values: VISITS.map((v, i) => Math.round(v * (0.015 + (i % 3) * 0.005))) },
+  {
+    name: '浏览量',
+    color: '#4279fa',
+    values: [
+      5130, 5250, 4310, 6010, 5270, 6610, 4720, 5120, 6510, 6280, 5340, 4170, 5720, 6820, 5150, 7430, 3270, 4820, 4610,
+      5340, 6760, 5640, 5100, 6030, 7960, 6290, 5840, 8423, 5977, 7910,
+    ],
+  },
+  {
+    name: '访客数',
+    color: '#24c49c',
+    values: [
+      3010, 3320, 2950, 3870, 3270, 4250, 3030, 3490, 3950, 3480, 3170, 2800, 3740, 4380, 3660, 4750, 1810, 2940, 2820,
+      3420, 4480, 4160, 3500, 4160, 5100, 4570, 4620, 5298, 4010, 5660,
+    ],
+  },
+  {
+    name: '活跃用户',
+    color: '#a270ff',
+    values: [
+      1580, 1830, 1640, 2150, 1900, 2540, 1840, 1920, 1970, 1910, 1630, 1400, 1920, 2450, 2130, 2730, 790, 1480, 1220,
+      1630, 2100, 1790, 1490, 1850, 2580, 2080, 2170, 2917, 2380, 2660,
+    ],
+  },
 ];
 
-const todayNew = SERIES[2].values.at(-1)!;
-const totalUsers = 12846;
-
-/** 今日数据与趋势图使用同一天的样例值，切换统计周期时保持不变。 */
+/**
+ * 今日读数独立于趋势图周期，今日访问量与浏览量曲线末项一致。
+ */
 export const DAILY_STATS = [
-  { title: '用户总数', value: totalUsers, previous: totalUsers - todayNew, kind: 'group' },
-  { title: '今日新增', value: todayNew, previous: SERIES[2].values.at(-2)!, kind: 'signup' },
-  { title: '今日访问量', value: VISITS.at(-1)!, previous: VISITS.at(-2)!, kind: 'visits' },
-  { title: '在线人数', value: 386, previous: 402, kind: 'online' },
+  { title: '用户总数', value: 12846, kind: 'group' },
+  { title: '今日新增', value: 198, kind: 'signup' },
+  { title: '今日访问量', value: SERIES[0].values.at(-1)!, kind: 'visits' },
+  { title: '在线人数', value: 386, kind: 'online' },
+] as const;
+
+export const RESPONSE_TIME = 42;
+
+/**
+ * 最近两周的独立样例。变化率按最后两天计算，响应耗时下降表示改善。
+ */
+export const INDICATORS = [
+  {
+    kind: 'retention',
+    title: '用户留存率',
+    unit: '%',
+    color: '#4279fa',
+    type: 'line',
+    values: [61, 62.5, 61.8, 64.6, 64.2, 65, 63.7, 67.4, 66.3, 65.9, 68.2, 69.5, 67.3, 68.4],
+  },
+  {
+    kind: 'requests',
+    title: '接口请求量',
+    unit: '',
+    color: '#32bd79',
+    type: 'bar',
+    values: [45100, 52400, 46300, 54800, 68200, 64400, 86900, 73300, 97200, 60800, 52100, 83100, 76550, 86429],
+  },
+  {
+    kind: 'responseTime',
+    title: '平均响应时间',
+    unit: ' ms',
+    color: '#a270ff',
+    type: 'line',
+    values: [33, 39, 37, 41, 48, 46, 40, 41, 39, 35, 38, 47, 46, RESPONSE_TIME],
+  },
+  {
+    title: '用户净增长',
+    kind: 'growth',
+    unit: '',
+    color: '#ff983f',
+    type: 'bar',
+    values: [-42, -76, 69, 97, 62, 37, -56, -82, 47, 65, 105, -44, 142, 176],
+  },
 ] as const;
 
 export const RECENT_OPERATIONS = [
-  { user: '林知远', module: '角色管理', action: '更新了「运营专员」的菜单权限', time: '5 分钟前' },
-  { user: '陈雨晴', module: '用户管理', action: '为张明开通了管理后台账号', time: '18 分钟前' },
-  { user: '陆泽宇', module: '菜单管理', action: '将「登录日志」移至日志审计分组', time: '32 分钟前' },
-  { user: '苏可', module: '部门管理', action: '在研发中心下新增前端组', time: '1 小时前' },
+  { user: '林知远', action: '更新了「运营专员」的菜单权限', time: '5 分钟前' },
+  { user: '陈雨晴', action: '为张明开通了管理后台账号', time: '18 分钟前' },
+  { user: '陆泽宇', action: '将「登录日志」移至日志审计分组', time: '32 分钟前' },
+  { user: '苏可', action: '在研发中心下新增前端组', time: '1 小时前' },
 ];
 
 const DEVICES = [
-  { name: '桌面端', color: '#4279fa' },
-  { name: '移动端', color: '#81acff' },
-  { name: '平板端', color: '#bed7ff' },
+  { name: '桌面端', color: '#5487ff', share: 0.562 },
+  { name: '移动端', color: '#5dcea4', share: 0.315 },
+  { name: '平板端', color: '#b998ff', share: 0.123 },
 ];
-
-const sum = (values: number[]) => values.reduce((acc, v) => acc + v, 0);
 
 const PAGE_SHARES = [
   { name: 'SystemUsers', share: 0.247 },
@@ -51,7 +102,7 @@ const PAGE_SHARES = [
 /**
  * 排行只展示菜单里仍然可跳转的页面，按当期总浏览量生成演示读数。
  */
-export function getRanking(views: number) {
+function getRanking(views: number) {
   return PAGE_SHARES.flatMap(({ name, share }) => {
     const page = MENU_ROWS.find(({ item }) => item.name === name)?.item;
     return page?.type === 'MENU' ? [{ name, title: page.title, value: Math.round(views * share) }] : [];
@@ -59,33 +110,29 @@ export function getRanking(views: number) {
 }
 
 /**
- * 按本地日期截取等长对比区间，折线与右侧终端分布始终统计同一个指标。
+ * 使用本地日期，避免跨时区显示前一天。
  */
-export function getMetrics(days: number) {
+export function getDates(days: number) {
   const today = new Date();
-  const dates = Array.from({ length: days }, (_, i) => {
-    const day = new Date(today);
-    day.setDate(day.getDate() - days + 1 + i);
-    return [day.getMonth() + 1, day.getDate()].map((v) => String(v).padStart(2, '0')).join('/');
+  return Array.from({ length: days }, (_, i) => {
+    const date = new Date(today);
+    date.setDate(today.getDate() - days + 1 + i);
+    return [date.getMonth() + 1, date.getDate()].map((v) => String(v).padStart(2, '0')).join('/');
   });
-  const series = SERIES.map(({ name, shares, values }) => {
-    const data = values.slice(-days);
-    const total = sum(data);
-    const previous = sum(values.slice(-2 * days, -days));
-    const change = previous ? ((total - previous) / previous) * 100 : null;
-    return { name, data, total, change, shares };
-  });
-  return { dates, series };
 }
 
 /**
- * 最后一项吸收四舍五入的尾差，保持合计与趋势总数一致。
+ * 终端分布与排行统一按当期浏览量计算。
  */
-export function getDevices(total: number, shares: number[]) {
+export function getMetrics(days: number) {
+  const dates = getDates(days);
+  const series = SERIES.map(({ name, color, values }) => ({ name, color, data: values.slice(-days) }));
+  const total = series[0].data.reduce((sum, value) => sum + value, 0);
   let remaining = total;
-  return DEVICES.map(({ name, color }, i) => {
-    const value = i === DEVICES.length - 1 ? remaining : Math.round(total * shares[i]);
+  const devices = DEVICES.map(({ name, color, share }, i) => {
+    const value = i === DEVICES.length - 1 ? remaining : Math.round(total * share);
     remaining -= value;
     return { name, color, value, percent: total ? ((value / total) * 100).toFixed(1) : '0.0' };
   });
+  return { dates, series, total, devices, ranking: getRanking(total) };
 }
