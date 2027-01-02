@@ -35,15 +35,6 @@
         </button>
       </template>
     </TransitionGroup>
-    <RouterLink
-      class="app-sidebar__row"
-      :to="PREFERENCES.path"
-      :aria-label="PREFERENCES.title"
-      :title="PREFERENCES.title"
-    >
-      <component :is="PREFERENCES.icon" />
-      <span>{{ PREFERENCES.title }}</span>
-    </RouterLink>
     <footer class="app-sidebar__footer">
       <span v-if="!collapsed"><CodeSandboxOutlined /> v{{ version }}</span>
       <button
@@ -63,7 +54,6 @@
 
 <script setup lang="ts">
 import { useSidebar } from '@/layouts/composables/useSidebar';
-import { PREFERENCES } from '@/constants';
 import { version } from '../../../package.json';
 
 const collapsed = defineModel<boolean>('collapsed', { required: true });

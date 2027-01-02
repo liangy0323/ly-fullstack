@@ -81,7 +81,7 @@ const page = (name: string, title: string, icon: Component, path: string, childr
 export const HOME = page('Dashboard', '工作台', LayoutOutlined, '/dashboard');
 
 /**
- * 固定在侧栏底部的个人入口，独立于当前板块。
+ * 账户菜单与全局搜索共用的个人入口，独立于当前板块。
  */
 export const PREFERENCES = page('Preferences', '偏好设置', ControlOutlined, '/preferences');
 
