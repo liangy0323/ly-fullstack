@@ -101,7 +101,7 @@ function getIndicatorOption(
       boundaryGap: type === 'bar',
       axisTick: { show: false },
       axisLabel: { show: false },
-      axisLine: { show: data.some((value) => value < 0), lineStyle: { color: '#b1bed0' } },
+      axisLine: { show: data.some((value) => value < 0), lineStyle: { color: '#e3eaf6' } },
     },
     yAxis: {
       type: 'value',

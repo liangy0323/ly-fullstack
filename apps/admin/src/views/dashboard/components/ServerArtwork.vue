@@ -2,17 +2,18 @@
   <svg
     class="server"
     viewBox="0 0 300 180"
-    preserveAspectRatio="xMaxYMid meet"
+    preserveAspectRatio="xMidYMid meet"
     fill="none"
     aria-hidden="true"
     focusable="false"
   >
     <defs>
-      <linearGradient :id="id + '-flow'">
+      <linearGradient :id="id + '-flow'" gradientUnits="userSpaceOnUse" x2="110">
         <stop stop-color="#b3c9fe" stop-opacity="0" />
-        <stop offset=".45" stop-color="#afc5ff" stop-opacity=".5" />
-        <stop offset="1" stop-color="#bcc7ff" stop-opacity=".28" />
+        <stop offset=".55" stop-color="#b6ccff" stop-opacity=".6" />
+        <stop offset="1" stop-color="#9ab6ff" stop-opacity=".85" />
       </linearGradient>
+      <path v-for="(path, i) in streams" :id="id + '-stream-' + i" :key="i" :d="path" pathLength="100" />
       <linearGradient :id="id + '-edge'">
         <stop stop-color="#dfe8ff" />
         <stop offset=".08" stop-color="#f6faff" />
@@ -38,21 +39,32 @@
         </g>
       </g>
     </defs>
-    <g :stroke="'url(#' + id + '-flow)'" stroke-width=".9">
-      <path
-        v-for="n in 6"
-        :key="n"
-        :d="'M0 ' + (40 + n * 18) + ' C92 ' + (8 + n * 6) + ' 145 ' + (170 - n * 7) + ' 300 ' + (20 + n * 17)"
-      />
+    <g v-for="side in [1, -1]" :key="side" :transform="side === -1 ? 'translate(300 0) scale(-1 1)' : undefined">
+      <g v-for="(_, i) in streams" :key="i">
+        <use :href="'#' + id + '-stream-' + i" :stroke="'url(#' + id + '-flow)'" />
+        <g class="server__light" :style="{ animationDelay: -i * 2.4 + 's' }">
+          <use :href="'#' + id + '-stream-' + i" stroke-dasharray="0 102 18 0" stroke-width="1.6" opacity=".45" />
+          <use :href="'#' + id + '-stream-' + i" stroke-dasharray="1 119" stroke-width="3" />
+        </g>
+      </g>
     </g>
-    <g v-for="layer in [2, 1, 0]" :key="layer" :transform="'translate(198 ' + (53 + layer * 31) + ') scale(.9)'">
-      <use :href="'#' + id + '-unit'" :style="{ animationDelay: -layer * 1.2 + 's' }" />
+    <g v-for="layer in [2, 1, 0]" :key="layer" :transform="'translate(150 ' + (55 + layer * 31) + ') scale(.9)'">
+      <use class="server__layer" :href="'#' + id + '-unit'" :style="{ animationDelay: -layer * 1.2 + 's' }" />
     </g>
   </svg>
 </template>
 
 <script setup lang="ts">
 const id = useId();
+
+// 只定义左侧曲线，右侧镜像复用，光点沿相同的路径向中心移动。
+const streams = [
+  'M0 33 C48 33 53 80 110 80',
+  'M0 60 C45 54 60 89 110 86',
+  'M0 90 C46 77 63 98 110 92',
+  'M0 120 C42 103 61 96 110 98',
+  'M0 148 C48 136 54 104 110 104',
+];
 </script>
 
 <style scoped lang="scss">
@@ -60,13 +72,43 @@ const id = useId();
   position: absolute;
   inset: 0 0 0 auto;
   height: 100%;
-  width: 60%;
+  width: 56%;
   pointer-events: none;
-  use {
+  &__light {
+    opacity: 0;
+    stroke: #79aaff;
+    stroke-linecap: round;
+    filter: drop-shadow(0 0 3px #559cff);
+    @media (prefers-reduced-motion: no-preference) {
+      animation: converge 6s linear infinite;
+    }
+  }
+  &__layer {
     filter: drop-shadow(0 6px 5px #4d6bca2e);
     @media (prefers-reduced-motion: no-preference) {
       animation: hover-layer 6s ease-in-out infinite;
     }
+  }
+}
+@container (width < 420px) {
+  .server {
+    width: 50%;
+    height: 84%;
+  }
+}
+@keyframes converge {
+  0% {
+    opacity: 0;
+    stroke-dashoffset: 0;
+  }
+  18%,
+  51% {
+    opacity: 0.9;
+  }
+  60%,
+  100% {
+    opacity: 0;
+    stroke-dashoffset: -100;
   }
 }
 @keyframes hover-layer {
